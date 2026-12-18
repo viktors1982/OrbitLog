@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OrbitLog</string>
+    <string name="widget_name">OrbitLog Sky Brief</string>
+    <string name="widget_description">Dark sky window, Moon phase, Baltic Kp Aurora status, and next visible ISS pass</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_sky">Sky Dome</string>
+    <string name="nav_passes">Passes</string>
+    <string name="nav_lab">Aurora &amp; Lab</string>
+    <string name="nav_logbook">Messier</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Top bar & common -->
+    <string name="night_vision_toggle">Night Vision Red</string>
+    <string name="demo_active_badge">DEMO</string>
+    <string name="offline_badge">OFFLINE</string>
+    <string name="opt_in_net_badge">OPT-IN NET</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_now">Now</string>
+    <string name="action_log">Log</string>
+
+    <!-- Sky Dome Screen -->
+    <string name="sky_time_offset">Time Scrub: %1$s</string>
+    <string name="sky_compass_on">Compass ON</string>
+    <string name="sky_compass_off">Compass</string>
+    <string name="sky_compass_unavailable">Orientation sensor unavailable — touch drag enabled</string>
+    <string name="sky_layer_constellations">Lines</string>
+    <string name="sky_layer_dso">Messier</string>
+    <string name="sky_layer_planets">Planets</string>
+    <string name="sky_layer_grid">Grid</string>
+    <string name="sky_ephemeris_title">Tonight\'s Ephemeris &amp; Twilight</string>
+    <string name="sky_true_dark">True Dark Sky</string>
+    <string name="sky_white_nights">White Nights (Sun &gt; -18°)</string>
+    <string name="sky_midnight_sun">Midnight Sun (No Darkness)</string>
+    <string name="sky_polar_night">Polar Night (24h Dark)</string>
+    <string name="sky_civil_twilight">Civil (-6°)</string>
+    <string name="sky_nautical_twilight">Nautical (-12°)</string>
+    <string name="sky_astro_twilight">Astro (-18°)</string>
+    <string name="sky_moon_title">Moon Ephemeris</string>
+    <string name="sky_moon_interference">Interference: %1$s</string>
+    <string name="sky_planets_title">Major Planets Live</string>
+    <string name="sky_alt_az">Alt %1$s · Az %2$s</string>
+    <string name="sky_min_sun_alt">Min Sun Alt: %1$s</string>
+
+    <!-- Satellites & Passes Screen -->
+    <string name="passes_title">Satellite Pass Predictor (72h)</string>
+    <string name="passes_tle_fresh">Fresh TLE (&lt;7d)</string>
+    <string name="passes_tle_aging">Aging TLE (7–14d)</string>
+    <string name="passes_tle_stale">Stale TLE (&gt;14d — refresh recommended)</string>
+    <string name="passes_refresh_celestrak">Refresh CelesTrak</string>
+    <string name="passes_paste_tle">Paste TLE</string>
+    <string name="passes_visible_sunlit">VISIBLY SUNLIT</string>
+    <string name="passes_daylight_or_shadow">Radar / Shadow</string>
+    <string name="passes_none_found">No passes above 10° in next 72h for this orbit.</string>
+    <string name="passes_aos">AOS</string>
+    <string name="passes_max_el">MAX EL</string>
+    <string name="passes_los">LOS</string>
+    <string name="passes_range">Range</string>
+    <string name="passes_period">Period</string>
+    <string name="passes_inclination">Incl</string>
+    <string name="passes_tle_dialog_title">Import Manual NORAD TLE</string>
+    <string name="passes_tle_dialog_hint">Paste 3 lines (Name, Line 1, Line 2). Both modulo-10 checksums are strictly verified.</string>
+    <string name="passes_tle_imported">TLE validated &amp; saved (%1$s)</string>
+    <string name="passes_tle_invalid">Invalid TLE or checksum mismatch</string>
+    <string name="passes_network_disabled">Opt-in network is OFF. Enable it in Settings or paste TLE manually.</string>
+    <string name="passes_celestrak_updated">Refreshed %1$d TLEs from CelesTrak</string>
+    <string name="passes_network_failed">Network fetch failed: %1$s</string>
+
+    <!-- Aurora & AstroPhoto Lab Screen -->
+    <string name="lab_tab_aurora">Aurora Oval</string>
+    <string name="lab_tab_photo">AstroPhoto &amp; SQM</string>
+    <string name="aurora_title">Geomagnetic Aurora Oval</string>
+    <string name="aurora_kp_sim">Offline Kp Storm Simulator: Kp %1$s</string>
+    <string name="aurora_fetch_noaa">Fetch NOAA SWPC Kp</string>
+    <string name="aurora_noaa_updated">NOAA SWPC Kp updated: %1$s</string>
+    <string name="aurora_mlat_label">Geomagnetic Lat: %1$s · Oval Edge: %2$s</string>
+    <string name="aurora_status_quiet">Quiet — Below Visibility Horizon</string>
+    <string name="aurora_status_horizon">Horizon Glow — Low Northern Arc</string>
+    <string name="aurora_status_arcs">Active Arcs &amp; Pillars — Strong Display</string>
+    <string name="aurora_status_overhead">Overhead Corona — Extreme Storm</string>
+    <string name="aurora_darkness_ok">Dark sky conditions favorable for visual sighting</string>
+    <string name="aurora_darkness_bright">Sun above -6° right now — wait for dark sky</string>
+
+    <string name="photo_title">NPF &amp; 500-Rule Exposure Planner</string>
+    <string name="photo_focal_mm">Focal Length: %1$d mm</string>
+    <string name="photo_aperture">Aperture: f/%1$s</string>
+    <string name="photo_declination">Target Dec: %1$d°</string>
+    <string name="photo_npf_pinpoint">NPF Pinpoint (k=1)</string>
+    <string name="photo_npf_relaxed">NPF Relaxed (k=2)</string>
+    <string name="photo_rule500">500-Rule (Crop)</string>
+    <string name="photo_fov_title">Sensor / Lens FOV Framing</string>
+    <string name="photo_pixel_scale">Pixel Scale: %1$s \"/px</string>
+
+    <string name="sqm_title">Calibrated Relative SQM / Bortle Lab</string>
+    <string name="sqm_disclaimer">Calibrated Relative Sky Quality Estimator — requires zero-point calibration against a known Bortle site or reference SQM meter; smartphone sensors do not provide uncalibrated absolute photometry.</string>
+    <string name="sqm_calibration_offset">Zero-Point Calibration Offset: %1$s mag/arcsec²</string>
+    <string name="sqm_camera_sample">Sample Sky with Camera2</string>
+    <string name="sqm_camera_permission_needed">Camera permission is required for relative luminance sampling.</string>
+    <string name="sqm_camera_dialog_title">Camera2 Relative Luminance Sampler</string>
+    <string name="sqm_camera_dialog_hint">Point rear camera at zenith sky for 2 seconds to sample relative Y-plane luminance.</string>
+    <string name="sqm_apply_sample">Apply Relative Estimate</string>
+
+    <!-- Messier & Observation Logbook Screen -->
+    <string name="logbook_tab_messier">Messier (%1$d/110)</string>
+    <string name="logbook_tab_entries">Logbook (%1$d)</string>
+    <string name="messier_search_hint">Search M1–M110, NGC, constellation…</string>
+    <string name="messier_filter_all">All</string>
+    <string name="messier_filter_up">Above Horizon</string>
+    <string name="messier_observed">Observed</string>
+    <string name="log_dialog_title">Log Astronomical Observation</string>
+    <string name="log_target_name">Target Name</string>
+    <string name="log_bortle_label">Bortle Class: %1$d</string>
+    <string name="log_seeing_label">Seeing (1–5): %1$d/5</string>
+    <string name="log_transparency_label">Transparency (1–5): %1$d/5</string>
+    <string name="log_optics_label">Optics / Telescope / Lens</string>
+    <string name="log_notes_label">Field Notes</string>
+    <string name="log_saved">Observation logged</string>
+    <string name="log_empty">No observations recorded yet. Tap a Messier target or load 1-Tap Demo Mode in Settings.</string>
+    <string name="log_add_custom">Add Custom Entry</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_theme_title">Theme &amp; Dark Adaptation</string>
+    <string name="settings_theme_oled">OLED Indigo</string>
+    <string name="settings_theme_red">Night Red</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_language_title">Language (EN / LV)</string>
+    <string name="lang_system">System</string>
+    <string name="lang_english">English</string>
+    <string name="lang_latvian">Latviešu</string>
+    <string name="settings_location_title">Observer Coordinates</string>
+    <string name="settings_location_gps">Use GPS Now</string>
+    <string name="settings_location_updated">Observer location updated (%1$s)</string>
+    <string name="settings_location_gps_failed">GPS unavailable — kept current coordinates</string>
+    <string name="settings_lat_label">Latitude (°N)</string>
+    <string name="settings_lon_label">Longitude (°E)</string>
+    <string name="settings_site_label">Site Name</string>
+    <string name="settings_network_title">Offline-First &amp; Opt-In Network</string>
+    <string name="settings_network_toggle">Allow Opt-In TLE &amp; NOAA Kp Fetch</string>
+    <string name="settings_network_desc">OFF by default. When enabled, OrbitLog connects ONLY on manual tap to public celestrak.org (TLEs) and services.swpc.noaa.gov (Kp). Zero telemetry, zero tracking, zero ads.</string>
+    <string name="settings_demo_title">Astronomy Demo Mode</string>
+    <string name="settings_demo_load">Load 1-Tap Riga Demo (10 Logs + Kp 6.3 Storm)</string>
+    <string name="settings_demo_clear">Clear Demo Data</string>
+    <string name="settings_demo_loaded">Demo loaded: Riga clear night + Kp 6.3 Baltic Aurora Storm</string>
+    <string name="settings_demo_cleared">Demo observations removed</string>
+    <string name="settings_export_title">Observatory Card &amp; Exports</string>
+    <string name="settings_export_card">Share 1080×1350 OLED Sky Card PNG</string>
+    <string name="settings_updates_loghub">Check for Updates via LogHub</string>
+    <string name="settings_loghub_missing">LogHub app not installed — download OrbitLog releases from GitHub.</string>
+</resources>

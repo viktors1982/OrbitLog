@@ -1,0 +1,121 @@
+id	commonNameEn	commonNameLv	type	constellation	raDeg	decDeg	mag	sizeArcmin
+M1	Crab Nebula	Krabja miglājs	SUPERNOVA_REMNANT	Tau	83.6250	22.0167	8.40	6.0
+M2	Aquarius Globular	Ūdensvīra lodveida kopa	GLOBULAR_CLUSTER	Aqr	323.3750	-0.8167	6.50	16.0
+M3	Canes Venatici Globular	Medību Suņu lodveida kopa	GLOBULAR_CLUSTER	CVn	205.5500	28.3833	6.20	18.0
+M4	Spider Globular	Skorpiona lodveida kopa	GLOBULAR_CLUSTER	Sco	245.9000	-26.5333	5.60	36.0
+M5	Rose Cluster	Čūskas lodveida kopa	GLOBULAR_CLUSTER	Ser	229.6500	2.0833	5.60	23.0
+M6	Butterfly Cluster	Taureņa zvaigžņu kopa	OPEN_CLUSTER	Sco	265.0250	-32.2167	4.20	25.0
+M7	Ptolemy Cluster	Ptolemaja zvaigžņu kopa	OPEN_CLUSTER	Sco	268.4750	-34.8167	3.30	80.0
+M8	Lagoon Nebula	Lagūnas miglājs	NEBULA	Sgr	270.9500	-24.3833	6.00	90.0
+M9	Ophiuchus Globular M9	Čūskneša lodveida kopa M9	GLOBULAR_CLUSTER	Oph	259.8000	-18.5167	7.70	12.0
+M10	Ophiuchus Globular M10	Čūskneša lodveida kopa M10	GLOBULAR_CLUSTER	Oph	254.2750	-4.1000	6.60	20.0
+M11	Wild Duck Cluster	Savvaļas Pīļu kopa	OPEN_CLUSTER	Sct	282.7750	-6.2667	6.30	14.0
+M12	Gumball Globular	Čūskneša lodveida kopa M12	GLOBULAR_CLUSTER	Oph	251.8000	-1.9500	6.70	16.0
+M13	Great Hercules Cluster	Lielā Herculesa lodveida kopa	GLOBULAR_CLUSTER	Her	250.4250	36.4667	5.80	20.0
+M14	Ophiuchus Globular M14	Čūskneša lodveida kopa M14	GLOBULAR_CLUSTER	Oph	264.4000	-3.2500	7.60	11.0
+M15	Great Pegasus Cluster	Pegaza lodveida kopa	GLOBULAR_CLUSTER	Peg	322.5000	12.1667	6.20	18.0
+M16	Eagle Nebula	Ērgļa miglājs	NEBULA	Ser	274.7000	-13.7833	6.40	35.0
+M17	Omega / Swan Nebula	Omegas / Gulbja miglājs	NEBULA	Sgr	275.2000	-16.1833	6.00	46.0
+M18	Black Swan Cluster	Melnā Gulbja kopa	OPEN_CLUSTER	Sgr	274.9750	-17.1333	7.50	9.0
+M19	Oblate Globular M19	Čūskneša lodveida kopa M19	GLOBULAR_CLUSTER	Oph	255.6500	-26.2667	6.80	17.0
+M20	Trifid Nebula	Trīsdaļīgais miglājs	NEBULA	Sgr	270.6500	-23.0333	6.30	28.0
+M21	Webb's Cross Cluster	Strēlnieka vaļējā kopa M21	OPEN_CLUSTER	Sgr	271.1500	-22.5000	6.50	13.0
+M22	Sagittarius Cluster	Lielā Strēlnieka lodveida kopa	GLOBULAR_CLUSTER	Sgr	279.1000	-23.9000	5.10	32.0
+M23	Sagittarius Open M23	Strēlnieka vaļējā kopa M23	OPEN_CLUSTER	Sgr	269.2000	-19.0167	6.90	27.0
+M24	Small Sagittarius Star Cloud	Mazais Strēlnieka zvaigžņu mākonis	OPEN_CLUSTER	Sgr	274.2250	-18.4833	4.60	90.0
+M25	Sagittarius Open M25	Strēlnieka vaļējā kopa M25	OPEN_CLUSTER	Sgr	277.9000	-19.2500	4.60	32.0
+M26	Scutum Cluster M26	Vairoga vaļējā kopa M26	OPEN_CLUSTER	Sct	281.3000	-9.4000	8.00	15.0
+M27	Dumbbell Nebula	Hanteles miglājs	PLANETARY_NEBULA	Vul	299.9000	22.7167	7.50	8.0
+M28	Sagittarius Globular M28	Strēlnieka lodveida kopa M28	GLOBULAR_CLUSTER	Sgr	276.1250	-24.8667	6.80	11.2
+M29	Cooling Tower Cluster	Gulbja vaļējā kopa M29	OPEN_CLUSTER	Cyg	305.9750	38.5333	7.10	7.0
+M30	Jellyfish Globular	Mežāža lodveida kopa M30	GLOBULAR_CLUSTER	Cap	325.1000	-23.1833	7.20	12.0
+M31	Andromeda Galaxy	Andromedas galaktika	GALAXY	And	10.6750	41.2667	3.40	178.0
+M32	Andromeda Satellite M32	Andromedas pavadongalaktika M32	GALAXY	And	10.6750	40.8667	8.10	8.7
+M33	Triangulum Galaxy	Trijstūra galaktika	GALAXY	Tri	23.4750	30.6500	5.70	73.0
+M34	Spiral Cluster	Perseja vaļējā kopa M34	OPEN_CLUSTER	Per	40.5000	42.7833	5.50	35.0
+M35	Shoe-Buckle Cluster	Dvīņu vaļējā kopa M35	OPEN_CLUSTER	Gem	92.2250	24.3333	5.30	28.0
+M36	Pinwheel Cluster	Vedēja vaļējā kopa M36	OPEN_CLUSTER	Aur	84.0250	34.1333	6.30	12.0
+M37	Salt and Pepper Cluster	Vedēja vaļējā kopa M37	OPEN_CLUSTER	Aur	88.1000	32.5500	6.20	24.0
+M38	Starfish Cluster	Jūraszvaigznes kopa M38	OPEN_CLUSTER	Aur	82.1750	35.8333	7.40	21.0
+M39	Cygnus Open Cluster M39	Gulbja vaļējā kopa M39	OPEN_CLUSTER	Cyg	323.0500	48.4333	4.60	32.0
+M40	Winnecke 4 Double Star	Vinekes 4 dubultzvaigzne	OPEN_CLUSTER	UMa	185.6000	58.0833	8.40	0.8
+M41	Little Beehive Cluster	Lielā Suņa vaļējā kopa M41	OPEN_CLUSTER	CMa	101.5000	-20.7333	4.50	38.0
+M42	Great Orion Nebula	Lielais Oriona miglājs	NEBULA	Ori	83.8500	-5.4500	4.00	85.0
+M43	De Mairan's Nebula	De Mairāna miglājs	NEBULA	Ori	83.9000	-5.2667	9.00	20.0
+M44	Beehive Cluster (Praesepe)	Bišu Spieķa kopa (Sile)	OPEN_CLUSTER	Cnc	130.0250	19.9833	3.70	95.0
+M45	Pleiades (Seven Sisters)	Plejādes (Sietiņš)	OPEN_CLUSTER	Tau	56.7500	24.1167	1.60	110.0
+M46	Puppis Open Cluster M46	Kuģa Pakaļgala kopa M46	OPEN_CLUSTER	Pup	115.4500	-14.8167	6.10	27.0
+M47	Puppis Open Cluster M47	Kuģa Pakaļgala kopa M47	OPEN_CLUSTER	Pup	114.1500	-14.5000	4.40	30.0
+M48	Hydra Open Cluster M48	Hidras vaļējā kopa M48	OPEN_CLUSTER	Hya	123.4500	-5.8000	5.80	54.0
+M49	Virgo Elliptical M49	Jaunavas eliptiskā galaktika M49	GALAXY	Vir	187.4500	8.0000	8.40	10.2
+M50	Heart-Shaped Cluster	Vienradža kopa M50	OPEN_CLUSTER	Mon	105.8000	-8.3333	5.90	16.0
+M51	Whirlpool Galaxy	Virpuļa galaktika	GALAXY	CVn	202.4750	47.2000	8.40	11.2
+M52	Scorpion Open Cluster	Kasiopejas vaļējā kopa M52	OPEN_CLUSTER	Cas	351.0500	61.5833	7.30	13.0
+M53	Coma Globular M53	Berenikes Matu lodveida kopa M53	GLOBULAR_CLUSTER	Com	198.2250	18.1667	7.60	13.0
+M54	Sagittarius Dwarf Globular	Strēlnieka lodveida kopa M54	GLOBULAR_CLUSTER	Sgr	283.7750	-30.4833	7.60	12.0
+M55	Specter Globular	Strēlnieka lodveida kopa M55	GLOBULAR_CLUSTER	Sgr	295.0000	-30.9667	6.30	19.0
+M56	Lyra Globular M56	Liras lodveida kopa M56	GLOBULAR_CLUSTER	Lyr	289.1500	30.1833	8.30	8.8
+M57	Ring Nebula	Gredzena miglājs	PLANETARY_NEBULA	Lyr	283.4000	33.0333	8.80	1.4
+M58	Virgo Spiral M58	Jaunavas spirālgalaktika M58	GALAXY	Vir	189.4250	11.8167	9.70	5.9
+M59	Virgo Elliptical M59	Jaunavas eliptiskā galaktika M59	GALAXY	Vir	190.5000	11.6500	9.60	5.4
+M60	Virgo Elliptical M60	Jaunavas eliptiskā galaktika M60	GALAXY	Vir	190.9250	11.5500	8.80	7.4
+M61	Swelling Spiral	Jaunavas spirālgalaktika M61	GALAXY	Vir	185.4750	4.4667	9.70	6.5
+M62	Flickering Globular	Čūskneša lodveida kopa M62	GLOBULAR_CLUSTER	Oph	255.3000	-30.1167	6.50	15.0
+M63	Sunflower Galaxy	Saulespuķes galaktika	GALAXY	CVn	198.9500	42.0333	8.60	12.6
+M64	Black Eye Galaxy	Melnās Acs galaktika	GALAXY	Com	194.1750	21.6833	8.50	10.7
+M65	Leo Triplet M65	Lauvas trijotnes galaktika M65	GALAXY	Leo	169.7250	13.0833	9.30	9.8
+M66	Leo Triplet M66	Lauvas trijotnes galaktika M66	GALAXY	Leo	170.0500	12.9833	8.90	9.1
+M67	King Cobra Cluster	Vēža vaļējā kopa M67	OPEN_CLUSTER	Cnc	132.6000	11.8167	6.10	30.0
+M68	Hydra Globular M68	Hidras lodveida kopa M68	GLOBULAR_CLUSTER	Hya	189.8750	-26.7500	7.80	11.0
+M69	Sagittarius Globular M69	Strēlnieka lodveida kopa M69	GLOBULAR_CLUSTER	Sgr	277.8500	-32.3500	7.60	9.8
+M70	Sagittarius Globular M70	Strēlnieka lodveida kopa M70	GLOBULAR_CLUSTER	Sgr	280.8000	-32.3000	7.90	8.0
+M71	Angelfish Cluster	Bultas lodveida kopa M71	GLOBULAR_CLUSTER	Sge	298.4500	18.7833	8.20	7.2
+M72	Aquarius Globular M72	Ūdensvīra lodveida kopa M72	GLOBULAR_CLUSTER	Aqr	313.3750	-12.5333	9.30	6.6
+M73	Aquarius Asterism	Ūdensvīra asterisms M73	OPEN_CLUSTER	Aqr	314.7250	-12.6333	9.00	2.8
+M74	Phantom Galaxy	Fantoma galaktika	GALAXY	Psc	24.1750	15.7833	9.40	10.5
+M75	Sagittarius Globular M75	Strēlnieka lodveida kopa M75	GLOBULAR_CLUSTER	Sgr	301.5250	-21.9167	8.50	6.8
+M76	Little Dumbbell Nebula	Mazais Hanteles miglājs	PLANETARY_NEBULA	Per	25.6000	51.5667	10.10	2.7
+M77	Cetus A Galaxy	Vaļa A galaktika	GALAXY	Cet	40.6750	-0.0167	8.90	7.1
+M78	Casper Reflection Nebula	Oriona atstarojošais miglājs M78	NEBULA	Ori	86.6750	0.0500	8.30	8.0
+M79	Lepus Globular M79	Zaķa lodveida kopa M79	GLOBULAR_CLUSTER	Lep	81.1250	-24.5500	7.70	9.6
+M80	Scorpius Globular M80	Skorpiona lodveida kopa M80	GLOBULAR_CLUSTER	Sco	244.2500	-22.9833	7.30	10.0
+M81	Bode's Galaxy	Bodes galaktika	GALAXY	UMa	148.9000	69.0667	6.90	26.9
+M82	Cigar Galaxy	Cigāra galaktika	GALAXY	UMa	148.9500	69.6833	8.40	11.2
+M83	Southern Pinwheel Galaxy	Dienvidu Vējdzirnavu galaktika	GALAXY	Hya	204.2500	-29.8667	7.50	12.9
+M84	Markarian Chain M84	Markarjana ķēdes galaktika M84	GALAXY	Vir	186.2750	12.8833	9.10	6.5
+M85	Coma Lenticular M85	Berenikes Matu galaktika M85	GALAXY	Com	186.3500	18.1833	9.10	7.1
+M86	Markarian Chain M86	Markarjana ķēdes galaktika M86	GALAXY	Vir	186.5500	12.9500	8.90	8.9
+M87	Virgo A (Supermassive BH)	Jaunavas A galaktika (M87)	GALAXY	Vir	187.7000	12.4000	8.60	8.3
+M88	Coma Spiral M88	Berenikes Matu spirālgalaktika M88	GALAXY	Com	188.0000	14.4167	9.60	6.9
+M89	Virgo Elliptical M89	Jaunavas eliptiskā galaktika M89	GALAXY	Vir	188.9250	12.5500	9.80	5.1
+M90	Virgo Spiral M90	Jaunavas spirālgalaktika M90	GALAXY	Vir	189.2000	13.1667	9.50	9.5
+M91	Coma Barred Spiral M91	Berenikes Matu spirālgalaktika M91	GALAXY	Com	188.8500	14.5000	10.20	5.4
+M92	Hercules Globular M92	Herculesa lodveida kopa M92	GLOBULAR_CLUSTER	Her	259.2750	43.1333	6.40	14.0
+M93	Critter Cluster	Kuģa Pakaļgala kopa M93	OPEN_CLUSTER	Pup	116.1500	-23.8667	6.00	22.0
+M94	Croc's Eye Galaxy	Krokodila Acs galaktika	GALAXY	CVn	192.7250	41.1167	8.20	11.2
+M95	Leo Barred Spiral M95	Lauvas spirālgalaktika M95	GALAXY	Leo	161.0000	11.7000	9.70	7.4
+M96	Leo Spiral M96	Lauvas spirālgalaktika M96	GALAXY	Leo	161.7000	11.8167	9.20	7.6
+M97	Owl Nebula	Pūces miglājs	PLANETARY_NEBULA	UMa	168.7000	55.0167	9.90	3.4
+M98	Coma Spiral M98	Berenikes Matu galaktika M98	GALAXY	Com	183.4500	14.9000	10.10	9.8
+M99	Coma Pinwheel Galaxy	Berenikes Matu spirālgalaktika M99	GALAXY	Com	184.7000	14.4167	9.90	5.4
+M100	Mirror Galaxy	Spoguļa galaktika M100	GALAXY	Com	185.7250	15.8167	9.30	7.4
+M101	Pinwheel Galaxy	Vējdzirnavu galaktika	GALAXY	UMa	210.8000	54.3500	7.90	28.8
+M102	Spindle Galaxy (NGC 5866)	Vārpstas galaktika (M102)	GALAXY	Dra	226.6250	55.7667	9.90	4.7
+M103	Cassiopeia Open M103	Kasiopejas vaļējā kopa M103	OPEN_CLUSTER	Cas	23.3000	60.7000	7.40	6.0
+M104	Sombrero Galaxy	Sombrero galaktika	GALAXY	Vir	190.0000	-11.6167	8.00	8.7
+M105	Leo Elliptical M105	Lauvas eliptiskā galaktika M105	GALAXY	Leo	161.9500	12.5833	9.30	5.4
+M106	Canes Venatici Spiral M106	Medību Suņu galaktika M106	GALAXY	CVn	184.7500	47.3000	8.40	18.6
+M107	Crucifix Globular	Čūskneša lodveida kopa M107	GLOBULAR_CLUSTER	Oph	248.1250	-13.0500	7.90	13.0
+M108	Surfboard Galaxy	Sērfošanas Dēļa galaktika	GALAXY	UMa	167.8750	55.6667	10.00	8.7
+M109	Vacuum Cleaner Galaxy	Lielā Lāča spirālgalaktika M109	GALAXY	UMa	179.4000	53.3833	9.80	7.6
+M110	Andromeda Satellite M110	Andromedas pavadongalaktika M110	GALAXY	And	10.1000	41.6833	8.50	21.9
+NGC869	Double Cluster (h Persei)	Dubultkopa (h Persei)	OPEN_CLUSTER	Per	34.7500	57.1500	3.70	30.0
+NGC884	Double Cluster (Chi Persei)	Dubultkopa (χ Persei)	OPEN_CLUSTER	Per	35.6000	57.1167	3.80	30.0
+NGC7000	North America Nebula	Ziemeļamerikas miglājs	NEBULA	Cyg	314.7000	44.3333	4.00	120.0
+NGC6992	Eastern Veil Nebula	Plīvura miglājs (austrumu)	SUPERNOVA_REMNANT	Cyg	314.1000	31.7167	7.00	60.0
+NGC2237	Rosette Nebula	Rozetes miglājs	NEBULA	Mon	98.0750	5.0500	9.00	80.0
+NGC5139	Omega Centauri	Kentaura Omega	GLOBULAR_CLUSTER	Cen	201.7000	-47.4833	3.90	36.3
+NGC104	47 Tucanae	Tukāna 47	GLOBULAR_CLUSTER	Tuc	6.0250	-72.0833	4.10	30.9
+NGC253	Sculptor Galaxy	Tēlnieka galaktika	GALAXY	Scl	11.9000	-25.2833	7.20	27.5
+NGC2392	Eskimo Nebula	Eskimosu miglājs	PLANETARY_NEBULA	Gem	112.3000	20.9167	9.20	0.8
+NGC7293	Helix Nebula	Spirāles miglājs	PLANETARY_NEBULA	Aqr	337.4000	-20.8333	7.60	16.0

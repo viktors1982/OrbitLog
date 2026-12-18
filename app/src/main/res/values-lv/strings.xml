@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OrbitLog</string>
+    <string name="widget_name">OrbitLog Debesu Pārskats</string>
+    <string name="widget_description">Tumšo debesu logs, Mēness fāze, Baltijas Kp polārblāzmas statuss un nākamais SKS pārlidojums</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_sky">Debesis</string>
+    <string name="nav_passes">Satelīti</string>
+    <string name="nav_lab">Blāzma &amp; Lab</string>
+    <string name="nav_logbook">Mesjē</string>
+    <string name="nav_settings">Iestatījumi</string>
+
+    <!-- Top bar & common -->
+    <string name="night_vision_toggle">Sarkanā nakts redze</string>
+    <string name="demo_active_badge">DEMO</string>
+    <string name="offline_badge">BEZSAISTĒ</string>
+    <string name="opt_in_net_badge">IZVĒLES TĪKLS</string>
+    <string name="action_save">Saglabāt</string>
+    <string name="action_cancel">Atcelt</string>
+    <string name="action_delete">Dzēst</string>
+    <string name="action_now">Tagad</string>
+    <string name="action_log">Ierakstīt</string>
+
+    <!-- Sky Dome Screen -->
+    <string name="sky_time_offset">Laika nobīde: %1$s</string>
+    <string name="sky_compass_on">Kompass IESL.</string>
+    <string name="sky_compass_off">Kompass</string>
+    <string name="sky_compass_unavailable">Orientācijas sensors nav pieejams — darbojas skāriena pagriešana</string>
+    <string name="sky_layer_constellations">Zvaigznāji</string>
+    <string name="sky_layer_dso">Mesjē</string>
+    <string name="sky_layer_planets">Planētas</string>
+    <string name="sky_layer_grid">Režģis</string>
+    <string name="sky_ephemeris_title">Šīsnakts efemerīdas un krēsla</string>
+    <string name="sky_true_dark">Īstās tumšās debesis</string>
+    <string name="sky_white_nights">Baltās naktis (Saule &gt; -18°)</string>
+    <string name="sky_midnight_sun">Pusnakts saule (nav tumsas)</string>
+    <string name="sky_polar_night">Polārā nakts (24h tumsa)</string>
+    <string name="sky_civil_twilight">Civilā (-6°)</string>
+    <string name="sky_nautical_twilight">Jūras (-12°)</string>
+    <string name="sky_astro_twilight">Astro (-18°)</string>
+    <string name="sky_moon_title">Mēness efemerīdas</string>
+    <string name="sky_moon_interference">Traucējums: %1$s</string>
+    <string name="sky_planets_title">Planētu pozīcijas tiešraidē</string>
+    <string name="sky_alt_az">Augst. %1$s · Azim. %2$s</string>
+    <string name="sky_min_sun_alt">Min. Saules augst.: %1$s</string>
+
+    <!-- Satellites & Passes Screen -->
+    <string name="passes_title">Satelītu pārlidojumi (72h)</string>
+    <string name="passes_tle_fresh">Svaigi TLE (&lt;7d)</string>
+    <string name="passes_tle_aging">Novecojoši TLE (7–14d)</string>
+    <string name="passes_tle_stale">Novecojuši TLE (&gt;14d — ieteicams atjaunot)</string>
+    <string name="passes_refresh_celestrak">Atjaunot CelesTrak</string>
+    <string name="passes_paste_tle">Ielīmēt TLE</string>
+    <string name="passes_visible_sunlit">REDZAMS SAULĒ</string>
+    <string name="passes_daylight_or_shadow">Ēnā / Dienā</string>
+    <string name="passes_none_found">Nākamajās 72h nav pārlidojumu virs 10° šai orbītai.</string>
+    <string name="passes_aos">Uzlēkšana</string>
+    <string name="passes_max_el">MAKS. AUGST.</string>
+    <string name="passes_los">Noriets</string>
+    <string name="passes_range">Attālums</string>
+    <string name="passes_period">Periods</string>
+    <string name="passes_inclination">Slīpums</string>
+    <string name="passes_tle_dialog_title">Manuāls NORAD TLE imports</string>
+    <string name="passes_tle_dialog_hint">Ielīmē 3 rindas (Nosaukums, 1. rinda, 2. rinda). Abas mod-10 kontrolsummas tiek stingri pārbaudītas.</string>
+    <string name="passes_tle_imported">TLE pārbaudīts un saglabāts (%1$s)</string>
+    <string name="passes_tle_invalid">Nederīgs TLE formāts vai kontrolsummas kļūda</string>
+    <string name="passes_network_disabled">Izvēles tīkls ir IZSLĒGTS. Ieslēdz to Iestatījumos vai ielīmē TLE manuāli.</string>
+    <string name="passes_celestrak_updated">Atjaunoti %1$d TLE no CelesTrak</string>
+    <string name="passes_network_failed">Tīkla pieprasījuma kļūda: %1$s</string>
+
+    <!-- Aurora & AstroPhoto Lab Screen -->
+    <string name="lab_tab_aurora">Polārblāzma</string>
+    <string name="lab_tab_photo">AstroFoto &amp; SQM</string>
+    <string name="aurora_title">Ģeomagnētiskās polārblāzmas ovāls</string>
+    <string name="aurora_kp_sim">Bezsaistes Kp vētras simulators: Kp %1$s</string>
+    <string name="aurora_fetch_noaa">Iegūt NOAA SWPC Kp</string>
+    <string name="aurora_noaa_updated">NOAA SWPC Kp atjaunots: %1$s</string>
+    <string name="aurora_mlat_label">Ģeomagn. plat.: %1$s · Ovāla mala: %2$s</string>
+    <string name="aurora_status_quiet">Mierīgs — zem redzamības horizonta</string>
+    <string name="aurora_status_horizon">Horizonta blāzma — zems ziemeļu loks</string>
+    <string name="aurora_status_arcs">Aktīvi loki un stabi — spilgta blāzma</string>
+    <string name="aurora_status_overhead">Zenīta korona — spēcīga vētra</string>
+    <string name="aurora_darkness_ok">Tumšas debesis labvēlīgas vizuālai novērošanai</string>
+    <string name="aurora_darkness_bright">Saule pašlaik virs -6° — jāgaida tumšākas debesis</string>
+
+    <string name="photo_title">NPF un 500-likuma ekspozīcijas plānotājs</string>
+    <string name="photo_focal_mm">Fokusa attālums: %1$d mm</string>
+    <string name="photo_aperture">Diafragma: f/%1$s</string>
+    <string name="photo_declination">Mērķa deklinācija: %1$d°</string>
+    <string name="photo_npf_pinpoint">NPF Precīzs (k=1)</string>
+    <string name="photo_npf_relaxed">NPF Brīvāks (k=2)</string>
+    <string name="photo_rule500">500-likums (Krops)</string>
+    <string name="photo_fov_title">Sensora / Objektīva redzes lauks (FOV)</string>
+    <string name="photo_pixel_scale">Pikseļa mērogs: %1$s \"/px</string>
+
+    <string name="sqm_title">Kalibrēts relatīvais SQM / Bortle laboratorija</string>
+    <string name="sqm_disclaimer">Kalibrēts relatīvā debesu tumšuma novērtētājs — prasa nulles punkta kalibrāciju pret zināmu Bortle vietu vai SQM mērītāju; viedtālruņu sensori nenodrošina nekalibrētu absolūtu fotometriju.</string>
+    <string name="sqm_calibration_offset">Nulles punkta kalibrācijas nobīde: %1$s mag/arcsec²</string>
+    <string name="sqm_camera_sample">Nolasīt debesis ar Camera2</string>
+    <string name="sqm_camera_permission_needed">Nepieciešama kameras atļauja relatīvai gaišuma nolasīšanai.</string>
+    <string name="sqm_camera_dialog_title">Camera2 relatīvā gaišuma paraugs</string>
+    <string name="sqm_camera_dialog_hint">Pavērs aizmugurējo kameru zenīta debesīs uz 2 sekundēm, lai nomērītu relatīvo Y-kanāla gaišumu.</string>
+    <string name="sqm_apply_sample">Piemērot relatīvo novērtējumu</string>
+
+    <!-- Messier & Observation Logbook Screen -->
+    <string name="logbook_tab_messier">Mesjē (%1$d/110)</string>
+    <string name="logbook_tab_entries">Žurnāls (%1$d)</string>
+    <string name="messier_search_hint">Meklēt M1–M110, NGC, zvaigznāju…</string>
+    <string name="messier_filter_all">Visi</string>
+    <string name="messier_filter_up">Virs horizonta</string>
+    <string name="messier_observed">Novērots</string>
+    <string name="log_dialog_title">Ierakstīt astronomisko novērojumu</string>
+    <string name="log_target_name">Objekta nosaukums</string>
+    <string name="log_bortle_label">Bortle klase: %1$d</string>
+    <string name="log_seeing_label">Redzamība / Seeing (1–5): %1$d/5</string>
+    <string name="log_transparency_label">Dzidrums (1–5): %1$d/5</string>
+    <string name="log_optics_label">Optika / Teleskops / Objektīvs</string>
+    <string name="log_notes_label">Lauka piezīmes</string>
+    <string name="log_saved">Novērojums saglabāts</string>
+    <string name="log_empty">Vēl nav ierakstītu novērojumu. Nospied uz Mesjē objekta vai ieslēdz 1 klikšķa Demo režīmu Iestatījumos.</string>
+    <string name="log_add_custom">Pievienot savu ierakstu</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_theme_title">Tēma un nakts adaptācija</string>
+    <string name="settings_theme_oled">OLED Indigo</string>
+    <string name="settings_theme_red">Nakts Sarkanā</string>
+    <string name="settings_theme_dark">Tumšā</string>
+    <string name="settings_theme_light">Gaišā</string>
+    <string name="settings_theme_system">Sistēmas</string>
+    <string name="settings_language_title">Valoda (EN / LV)</string>
+    <string name="lang_system">Sistēmas</string>
+    <string name="lang_english">English</string>
+    <string name="lang_latvian">Latviešu</string>
+    <string name="settings_location_title">Novērotāja koordinātas</string>
+    <string name="settings_location_gps">Iegūt GPS tagad</string>
+    <string name="settings_location_updated">Koordinātas atjaunotas (%1$s)</string>
+    <string name="settings_location_gps_failed">GPS nav pieejams — saglabātas esošās koordinātas</string>
+    <string name="settings_lat_label">Platums (°Z)</string>
+    <string name="settings_lon_label">Garums (°A)</string>
+    <string name="settings_site_label">Vietas nosaukums</string>
+    <string name="settings_network_title">Bezsaiste un izvēles tīkls</string>
+    <string name="settings_network_toggle">Atļaut izvēles TLE un NOAA Kp atjaunošanu</string>
+    <string name="settings_network_desc">Pēc noklusējuma IZSLĒGTS. Ieslēdzot, OrbitLog pieslēdzas TIKAI pēc manuāla klikšķa publiskajiem celestrak.org (TLE) un services.swpc.noaa.gov (Kp). Nulle telemetrijas, nulle reklāmu.</string>
+    <string name="settings_demo_title">Astronomijas Demo režīms</string>
+    <string name="settings_demo_load">Ielādēt 1 klikšķa Rīgas Demo (10 ieraksti + Kp 6.3 vētra)</string>
+    <string name="settings_demo_clear">Notīrīt Demo datus</string>
+    <string name="settings_demo_loaded">Demo ielādēts: Rīgas skaidrā nakts + Kp 6.3 Baltijas polārblāzmas vētra</string>
+    <string name="settings_demo_cleared">Demo novērojumi dzēsti</string>
+    <string name="settings_export_title">Observatorijas karte un eksports</string>
+    <string name="settings_export_card">Kopīgot 1080×1350 OLED debesu karti PNG</string>
+    <string name="settings_updates_loghub">Pārbaudīt atjauninājumus caur LogHub</string>
+    <string name="settings_loghub_missing">LogHub lietotne nav instalēta — lejupielādē OrbitLog laidienus no GitHub.</string>
+</resources>

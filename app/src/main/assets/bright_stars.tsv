@@ -1,0 +1,411 @@
+id	nameEn	nameLv	constellation	raDeg	decDeg	vmag	bvColorIndex
+Sirius	Sirius	Sīriuss	CMa	101.2875	-16.7161	-1.46	0.00
+Canopus	Canopus	Kanopuss	Car	95.9875	-52.6956	-0.74	0.15
+RigilKent	Rigil Kentaurus	Kentaura Alfa	Cen	219.9000	-60.8339	-0.27	0.71
+Arcturus	Arcturus	Arkturs	Boo	213.9167	19.1825	-0.05	1.23
+Vega	Vega	Vega	Lyr	279.2333	38.7836	0.03	0.00
+Capella	Capella	Kapella	Aur	79.1708	45.9981	0.08	0.80
+Rigel	Rigel	Rīgels	Ori	78.6333	-8.2017	0.13	-0.03
+Procyon	Procyon	Prokions	CMi	114.8250	5.2250	0.34	0.42
+Achernar	Achernar	Ahernars	Eri	24.4292	-57.2367	0.46	-0.16
+Betelgeuse	Betelgeuse	Betelgeize	Ori	88.7917	7.4069	0.50	1.85
+Hadar	Hadar	Hadars	Cen	210.9542	-60.3731	0.61	-0.23
+Altair	Altair	Altairs	Aql	297.6958	8.8683	0.76	0.22
+Acrux	Acrux	Akrukss	Cru	186.6500	-63.0992	0.77	-0.24
+Aldebaran	Aldebaran	Aldebarans	Tau	68.9792	16.5092	0.86	1.54
+Antares	Antares	Antaress	Sco	247.3500	-26.4319	0.96	1.83
+Spica	Spica	Spika	Vir	201.3000	-11.1614	0.97	-0.23
+Pollux	Pollux	Pollukss	Gem	116.3292	28.0261	1.14	1.00
+Fomalhaut	Fomalhaut	Fomalhauts	PsA	344.4125	-29.6222	1.16	0.09
+Deneb	Deneb	Denebs	Cyg	310.3583	45.2803	1.25	0.09
+Mimosa	Mimosa	Mimoza	Cru	191.9292	-59.6886	1.25	-0.23
+Regulus	Regulus	Reguls	Leo	152.0917	11.9672	1.35	-0.11
+Adhara	Adhara	Adhara	CMa	104.6583	-28.9722	1.50	-0.21
+Castor	Castor	Kastors	Gem	113.6500	31.8883	1.58	0.03
+Gacrux	Gacrux	Gakrukss	Cru	187.7917	-57.1133	1.63	1.59
+Shaula	Shaula	Šaula	Sco	263.4000	-37.1039	1.63	-0.22
+Bellatrix	Bellatrix	Belatrikse	Ori	81.2833	6.3497	1.64	-0.22
+Elnath	Elnath	Elnats	Tau	81.5750	28.6075	1.65	-0.13
+Miaplacidus	Miaplacidus	Miaplaciduss	Car	138.3000	-69.7172	1.68	0.00
+Alnilam	Alnilam	Alnilams	Ori	84.0542	-1.2019	1.69	-0.18
+Alnair	Alnair	Alnairs	Gru	332.0583	-46.9611	1.74	-0.13
+Alioth	Alioth	Aliots	UMa	193.5083	55.9597	1.77	-0.02
+Alnitak	Alnitak	Alnitaks	Ori	85.1917	-1.9425	1.77	-0.21
+Dubhe	Dubhe	Dubhe	UMa	165.9333	61.7508	1.79	1.07
+Mirfak	Mirfak	Mirfaks	Per	51.0792	49.8611	1.79	0.48
+Wezen	Wezen	Vezens	CMa	107.0958	-26.3933	1.84	0.68
+KausAustralis	Kaus Australis	Dienvidu Kauss	Sgr	276.0417	-34.3847	1.85	-0.03
+Alkaid	Alkaid	Alkaids	UMa	206.8833	49.3133	1.86	-0.19
+Sargas	Sargas	Sargass	Sco	264.3292	-42.9978	1.87	0.40
+Avior	Avior	Aviors	Car	125.6292	-59.5094	1.86	1.28
+Menkalinan	Menkalinan	Menkalinans	Aur	89.8833	44.9475	1.90	0.03
+Atria	Atria	Atrija	TrA	252.1667	-69.0278	1.92	1.44
+Alhena	Alhena	Alhena	Gem	99.4292	16.3992	1.93	0.00
+Peacock	Peacock	Pāvs	Pav	306.4125	-56.7350	1.94	-0.20
+Alsephina	Alsephina	Alsefīna	Vel	131.1750	-54.7089	1.96	0.04
+Mirzam	Mirzam	Mirzams	CMa	95.6750	-17.9558	1.98	-0.24
+Alphard	Alphard	Alfards	Hya	141.8958	-8.6586	1.98	1.44
+Polaris	Polaris	Polārzvaigzne	UMi	37.9542	89.2642	1.98	0.60
+Hamal	Hamal	Hamals	Ari	31.7917	23.4625	2.00	1.15
+Algieba	Algieba	Algieba	Leo	154.9917	19.8414	2.01	1.15
+Diphda	Diphda	Difda	Cet	10.8958	-17.9867	2.02	1.02
+Mizar	Mizar	Micars	UMa	200.9833	54.9253	2.04	0.02
+Nunki	Nunki	Nunki	Sgr	283.8167	-26.2967	2.05	-0.22
+Menkent	Menkent	Menkents	Cen	211.6708	-36.3700	2.06	1.01
+Mirach	Mirach	Mirahs	And	17.4333	35.6206	2.06	1.58
+Alpheratz	Alpheratz	Alferacs	And	2.0958	29.0906	2.06	-0.11
+Saiph	Saiph	Saifs	Ori	86.9375	-9.6697	2.07	-0.18
+Kochab	Kochab	Kohabs	UMi	222.6750	74.1556	2.08	1.47
+Rasalhague	Rasalhague	Rasalhage	Oph	263.7333	12.5600	2.08	0.15
+Almach	Almach	Almahs	And	30.9750	42.3297	2.10	1.37
+Algol	Algol	Algols	Per	47.0417	40.9556	2.12	-0.05
+Tiaki	Tiaki	Tiaki	Gru	340.6667	-46.8844	2.12	1.60
+Denebola	Denebola	Denebola	Leo	177.2667	14.5719	2.14	0.09
+Muhlifain	Muhlifain	Muhlifains	Cen	190.3792	-48.9600	2.17	-0.01
+Aspidiske	Aspidiske	Aspidiske	Car	139.2708	-59.2753	2.21	0.18
+Suhail	Suhail	Suhails	Vel	137.0000	-43.4325	2.21	1.66
+Alphecca	Alphecca	Alfeka	CrB	233.6708	26.7147	2.22	-0.02
+Mintaka	Mintaka	Mintaka	Ori	83.0000	-0.2992	2.23	-0.22
+Sadr	Sadr	Sadrs	Cyg	305.5583	40.2567	2.23	0.67
+Eltanin	Eltanin	Eltanins	Dra	269.1500	51.4889	2.23	1.52
+Schedar	Schedar	Šedars	Cas	10.1250	56.5372	2.24	1.17
+Naos	Naos	Naoss	Pup	120.8958	-40.0033	2.25	-0.27
+Caph	Caph	Kafs	Cas	2.2958	59.1497	2.27	0.34
+Dschubba	Dschubba	Džuba	Sco	240.0833	-22.6217	2.29	-0.12
+Larawag	Larawag	Laravags	Sco	252.5417	-34.2933	2.29	1.15
+Merak	Merak	Meraks	UMa	165.4583	56.3825	2.37	-0.02
+Izar	Izar	Izars	Boo	221.2458	27.0742	2.37	0.97
+Enif	Enif	Enifs	Peg	326.0458	9.8750	2.38	1.52
+Ankaa	Ankaa	Ankā	Phe	6.5708	-42.3061	2.40	1.09
+Phecda	Phecda	Fekda	UMa	178.4583	53.6947	2.44	0.00
+Sabik	Sabik	Sabiks	Oph	257.5958	-15.7250	2.43	0.06
+Scheat	Scheat	Šeats	Peg	345.9417	28.0828	2.44	1.67
+Aludra	Aludra	Aludra	CMa	111.0250	-29.3031	2.45	-0.08
+Alderamin	Alderamin	Alderamins	Cep	319.6458	62.5856	2.45	0.22
+KappaVel	Markeb	Markebs	Vel	140.5292	-55.0106	2.47	-0.18
+GammaCas	Navi	Navi	Cas	14.1792	60.7167	2.47	-0.15
+Markab	Markab	Markabs	Peg	346.1917	15.2053	2.49	-0.04
+GienahCyg	Aljanah	Aldžanahs	Cyg	311.5542	33.9703	2.48	1.03
+Acrab	Acrab	Akrabs	Sco	241.3583	-19.8053	2.50	-0.07
+Menkar	Menkar	Menkars	Cet	45.5708	4.0897	2.54	1.64
+Zosma	Zosma	Zosma	Leo	168.5250	20.5236	2.56	0.12
+Arneb	Arneb	Arnebs	Lep	83.1833	-17.8222	2.58	0.21
+GienahCrv	Gienah	Gienahs	Crv	183.9500	-17.5419	2.59	-0.11
+Ascella	Ascella	Ascella	Sgr	285.6542	-29.8800	2.60	0.08
+Zubeneschamali	Zubeneschamali	Zubenešamali	Lib	229.2500	-9.3828	2.61	-0.11
+Unukalhai	Unukalhai	Unukalhajs	Ser	236.0667	6.4256	2.63	1.17
+Sheratan	Sheratan	Šeratans	Ari	28.6583	20.8081	2.64	0.13
+Mahasim	Mahasim	Mahasims	Aur	89.9292	37.2125	2.65	-0.08
+Ruchbah	Ruchbah	Ruhbahs	Cas	21.4542	60.2353	2.66	0.13
+Muphrid	Muphrid	Mufrids	Boo	208.6708	18.3978	2.68	0.58
+Hassaleh	Hassaleh	Hasalehs	Aur	74.2458	33.1661	2.69	1.53
+KausMedia	Kaus Media	Vidējais Kauss	Sgr	275.2500	-29.8283	2.70	1.38
+Tarazed	Tarazed	Tarazeds	Aql	296.5667	10.6133	2.72	1.52
+Athebyne	Athebyne	Atebine	Dra	245.9958	61.5142	2.73	0.91
+Porrima	Porrima	Porrima	Vir	190.4167	-1.4494	2.74	0.36
+Zubenelgenubi	Zubenelgenubi	Zubenelgenubi	Lib	222.7208	-16.0417	2.75	0.15
+Cebalrai	Cebalrai	Cebalrajs	Oph	265.8667	4.5672	2.77	1.16
+Kornephoros	Kornephoros	Kornefoross	Her	247.5542	21.4897	2.78	0.94
+Rastaban	Rastaban	Rastabans	Dra	262.6083	52.3014	2.79	0.98
+KausBorealis	Kaus Borealis	Ziemeļu Kauss	Sgr	276.9917	-25.4217	2.81	1.04
+ZetaHer	Zeta Herculis	Herculesa Zeta	Her	250.3208	31.6028	2.81	0.65
+Vindemiatrix	Vindemiatrix	Vindemiatrikse	Vir	195.5458	10.9592	2.83	0.94
+Algenib	Algenib	Algenibs	Peg	3.3083	15.1836	2.83	-0.23
+Cursa	Cursa	Kursa	Eri	76.9625	-5.0864	2.79	0.13
+Imai	Imai	Imai	Cru	183.7875	-58.7489	2.80	-0.23
+Nihal	Nihal	Nihals	Lep	82.0625	-20.7594	2.84	0.82
+ZetaTau	Tianguan	Tjaņguaņa	Tau	84.4125	21.1425	2.97	-0.19
+Alcyone	Alcyone	Alkione	Tau	56.8708	24.1050	2.87	-0.09
+ZetaPer	Zeta Persei	Perseja Zeta	Per	58.5333	31.8836	2.85	0.12
+DenebAlgedi	Deneb Algedi	Denebs Algedi	Cap	326.7583	-16.1272	2.85	0.29
+Gomeisa	Gomeisa	Gomeisa	CMi	111.7875	8.2892	2.89	-0.09
+Sadalsuud	Sadalsuud	Sadalsuuds	Aqr	322.8917	-5.5711	2.90	0.83
+Albaldah	Albaldah	Albaldaha	Sgr	287.4417	-21.0236	2.89	0.35
+Fawaris	Fawaris	Favariss	Cyg	296.2417	45.1308	2.87	-0.03
+EpsPer	Epsilon Persei	Perseja Epsilons	Per	59.4625	40.0103	2.89	-0.18
+GammaPer	Gamma Persei	Perseja Gamma	Per	46.2000	53.5064	2.93	0.70
+Sadalmelik	Sadalmelik	Sadalmeliks	Aqr	331.4458	-0.3197	2.95	0.98
+Matar	Matar	Matars	Peg	340.7500	30.2214	2.94	0.86
+ZetaAql	Okab	Okabs	Aql	286.3542	13.8633	2.99	0.01
+Alnasl	Alnasl	Alnasls	Sgr	271.4500	-30.4242	2.98	1.00
+Algorab	Algorab	Algorabs	Crv	187.4667	-16.5156	2.95	-0.05
+Kraz	Kraz	Krazs	Crv	188.5958	-23.3967	2.65	0.89
+Minkar	Minkar	Minkars	Crv	182.5292	-22.6197	3.00	1.33
+Tejat	Tejat	Tedžats	Gem	95.7417	22.5136	2.87	1.64
+Seginus	Seginus	Seginuss	Boo	218.0208	38.3083	3.03	0.19
+Pherkad	Pherkad	Ferkads	UMi	230.1833	71.8339	3.05	0.05
+Mebsuta	Mebsuta	Mebsuta	Gem	100.9833	25.1311	3.06	1.40
+Albireo	Albireo	Albireo	Cyg	292.6792	27.9597	3.05	1.13
+Altais	Altais	Altaiss	Dra	288.1375	67.6614	3.07	1.00
+Rasalgethi	Rasalgethi	Rasalgeti	Her	258.6625	14.3903	3.08	1.44
+Dabih	Dabih	Dabihs	Cap	305.2542	-14.7814	3.08	0.79
+Alniyat	Alniyat	Alnijats	Sco	245.2958	-25.5928	2.89	0.13
+Paikauhale	Paikauhale	Paikauhale	Sco	248.9708	-28.2161	2.82	-0.25
+MuSco	Xamidimura	Hamidimura	Sco	252.9667	-38.0475	3.00	-0.20
+EtaSco	Eta Scorpii	Skorpiona Eta	Sco	258.0375	-43.2392	3.33	0.41
+IotaSco	Iota1 Scorpii	Skorpiona Jota	Sco	266.8958	-40.1269	2.99	0.51
+KappaSco	Girtab	Girtabs	Sco	265.6208	-39.0300	2.41	-0.22
+Lesath	Lesath	Lesats	Sco	262.6917	-37.2958	2.70	-0.22
+Megrez	Megrez	Megrecs	UMa	183.8583	57.0325	3.32	0.08
+Talitha	Talitha	Talita	UMa	134.8000	48.0417	3.12	0.19
+TaniaAustralis	Tania Australis	Dienvidu Tanija	UMa	155.5833	41.4994	3.06	1.59
+AlulaBorealis	Alula Borealis	Ziemeļu Alula	UMa	169.6208	33.0942	3.49	1.40
+Muscida	Muscida	Muscida	UMa	127.5667	60.7181	3.35	0.84
+PsiUMa	Psi Ursae Majoris	Lielā Lāča Psī	UMa	167.4167	44.4986	3.00	1.14
+Segin	Segin	Segins	Cas	28.6000	63.6700	3.35	-0.15
+Alfirk	Alfirk	Alfirks	Cep	322.1667	70.5608	3.23	-0.22
+Errai	Errai	Errajs	Cep	354.8375	77.6322	3.21	1.03
+ZetaCep	Zeta Cephei	Cefeja Zeta	Cep	332.7125	58.2014	3.39	1.57
+IotaCep	Iota Cephei	Cefeja Jota	Cep	342.4208	66.2003	3.50	1.05
+EtaCep	Eta Cephei	Cefeja Eta	Cep	311.3208	61.8389	3.41	0.92
+Sulafat	Sulafat	Sulafats	Lyr	284.7375	32.6894	3.25	-0.05
+Sheliak	Sheliak	Šeljaks	Lyr	282.5208	33.3628	3.52	0.00
+Delta2Lyr	Delta2 Lyrae	Liras Delta	Lyr	283.6250	36.8986	4.22	1.67
+Zeta1Lyr	Zeta1 Lyrae	Liras Zeta	Lyr	281.1917	37.6050	4.34	0.18
+PiHer	Pi Herculis	Herculesa Pī	Her	258.7625	36.8092	3.16	1.44
+Sarin	Sarin	Sarins	Her	258.7583	24.8392	3.12	0.08
+EtaHer	Eta Herculis	Herculesa Eta	Her	250.7250	38.9222	3.48	0.92
+EpsHer	Epsilon Herculis	Herculesa Epsilons	Her	255.0708	30.9264	3.92	-0.01
+TauHer	Tau Herculis	Herculesa Tau	Her	244.9333	46.3133	3.90	-0.15
+IotaHer	Iota Herculis	Herculesa Jota	Her	264.8667	46.0064	3.82	-0.18
+MuHer	Mu Herculis	Herculesa Mī	Her	266.6167	27.7206	3.42	0.75
+ThetaAql	Theta Aquilae	Ērgļa Teta	Aql	302.8250	-0.8214	3.24	-0.07
+DeltaAql	Delta Aquilae	Ērgļa Delta	Aql	291.3750	3.1147	3.36	0.32
+LambdaAql	Lambda Aquilae	Ērgļa Lambda	Aql	286.5625	-4.8825	3.43	-0.09
+BetaAql	Alshain	Alšains	Aql	298.8292	6.4067	3.71	0.86
+EtaAql	Eta Aquilae	Ērgļa Eta	Aql	298.1167	1.0056	3.87	0.80
+Sualocin	Sualocin	Sualocins	Del	309.9083	15.9119	3.77	-0.06
+Rotanev	Rotanev	Rotanevs	Del	309.3875	14.5950	3.64	0.44
+GammaDel	Gamma Delphini	Delfīna Gamma	Del	311.6625	16.1242	3.87	0.84
+EpsDel	Aldulfin	Aldulfins	Del	308.3042	11.3033	4.03	-0.13
+DeltaDel	Delta Delphini	Delfīna Delta	Del	310.8667	15.0744	4.43	0.32
+Chertan	Chertan	Hertans	Leo	168.5583	15.4294	3.33	0.00
+RasElased	Algenubi	Algenubi	Leo	146.4625	23.7742	2.97	0.81
+Adhafera	Adhafera	Adhafera	Leo	154.1708	23.4172	3.44	0.31
+EtaLeo	Eta Leonis	Lauvas Eta	Leo	151.8333	16.7628	3.48	-0.03
+MuLeo	Rasalas	Rasalass	Leo	148.1917	26.0069	3.88	1.22
+BetaTri	Beta Trianguli	Trijstūra Beta	Tri	32.3875	34.9872	3.00	0.14
+Mothallah	Mothallah	Motalahs	Tri	28.2625	29.5789	3.42	0.49
+GammaTri	Gamma Trianguli	Trijstūra Gamma	Tri	34.3292	33.8472	4.03	0.02
+DeltaAnd	Delta Andromedae	Andromedas Delta	And	9.8333	30.8611	3.27	1.28
+MuAnd	Mu Andromedae	Andromedas Mī	And	14.1875	38.4994	3.86	0.13
+DeltaPer	Delta Persei	Perseja Delta	Per	55.7333	47.7875	3.01	-0.13
+RhoPer	Gorgonea Tertia	Perseja Ro	Per	46.2958	38.8403	3.32	1.65
+EtaPer	Miram	Mirams	Per	42.6750	55.8956	3.77	1.69
+EpsAur	Almaaz	Almazs	Aur	75.4917	43.8233	3.03	0.54
+EtaAur	Haedus	Heduss	Aur	76.6292	41.2344	3.18	-0.18
+Ain	Ain	Ains	Tau	67.1542	19.1806	3.53	1.01
+PrimaHyadum	Prima Hyadum	Hijādu Gamma	Tau	64.9500	15.6275	3.65	0.99
+Theta2Tau	Chamukuy	Vērša Teta	Tau	67.1667	15.8708	3.40	0.18
+LambdaTau	Lambda Tauri	Vērša Lambda	Tau	60.1708	12.4903	3.41	-0.12
+XiTau	Xi Tauri	Vērša Ksī	Tau	51.7917	9.7328	3.73	-0.09
+Meissa	Meissa	Meisa	Ori	83.7833	9.9342	3.39	-0.18
+Hatysa	Hatysa	Hatisa	Ori	83.8583	-5.9100	2.75	-0.24
+Pi3Ori	Tabit	Tabits	Ori	72.4583	6.9614	3.19	0.45
+EtaOri	Eta Orionis	Oriona Eta	Ori	81.1208	-2.3972	3.35	-0.17
+Wasat	Wasat	Vasats	Gem	110.0292	21.9822	3.50	0.34
+Mekbuda	Mekbuda	Mekbuda	Gem	106.0292	20.5703	3.79	0.79
+Propus	Propus	Propuss	Gem	93.7208	22.5067	3.31	1.60
+KappaGem	Kappa Geminorum	Dvīņu Kapa	Gem	116.1125	24.3981	3.57	0.93
+XiGem	Alzirr	Alzirs	Gem	101.3208	12.8956	3.35	0.43
+DeltaGem	Delta Geminorum	Dvīņu Delta	Gem	110.0292	21.9822	3.53	0.34
+BetaBoo	Nekkar	Nekars	Boo	225.4875	40.3906	3.49	0.97
+DeltaBoo	Delta Bootis	Vēršu Dzinēja Delta	Boo	228.8750	33.3147	3.46	0.95
+RhoBoo	Rho Bootis	Vēršu Dzinēja Ro	Boo	217.9583	30.3714	3.57	1.30
+BetaCrB	Nusakan	Nusakans	CrB	231.9583	29.1058	3.66	0.28
+GammaCrB	Gamma Coronae Borealis	Ziemeļu Kroņa Gamma	CrB	235.6875	26.2956	3.81	-0.01
+ThetaCrB	Theta Coronae Borealis	Ziemeļu Kroņa Teta	CrB	233.2333	31.3592	4.14	-0.13
+DeltaCrB	Delta Coronae Borealis	Ziemeļu Kroņa Delta	CrB	237.4000	26.0683	4.59	0.80
+EpsCrB	Epsilon Coronae Borealis	Ziemeļu Kroņa Epsilons	CrB	239.3958	26.8778	4.14	1.23
+Thuban	Thuban	Tubans	Dra	211.0958	64.3758	3.67	-0.05
+Edasich	Edasich	Edasihs	Dra	231.2333	58.9661	3.29	1.17
+Aldhibah	Aldhibah	Aldibahs	Dra	257.1958	65.7147	3.17	-0.12
+Kuma	Kuma	Kuma	Dra	263.0667	55.1731	4.86	0.28
+Grumium	Grumium	Grumijs	Dra	268.3833	56.8728	3.73	1.18
+ChiDra	Chi Draconis	Pūķa Hī	Dra	275.2625	72.7328	3.55	0.49
+Gianfar	Gianfar	Džanfars	Dra	172.8500	69.3311	3.82	1.62
+KappaDra	Kappa Draconis	Pūķa Kapa	Dra	188.3708	69.7883	3.85	-0.14
+Yildun	Yildun	Jilduns	UMi	263.0542	86.5864	4.35	0.02
+EpsUMi	Epsilon Ursae Minoris	Mazā Lāča Epsilons	UMi	251.4917	82.0372	4.21	0.89
+ZetaUMi	Alifa al Farkadain	Mazā Lāča Zeta	UMi	236.0167	77.7944	4.29	0.04
+EtaUMi	Anwar al Farkadain	Mazā Lāča Eta	UMi	244.3750	75.7553	4.95	0.37
+Heze	Heze	Hēze	Vir	203.6750	-0.5958	3.38	0.11
+Auva	Minelauva	Minelauva	Vir	193.9000	3.3975	3.39	1.58
+Zavijava	Zavijava	Zavidžava	Vir	177.6750	1.7647	3.59	0.55
+Zaniah	Zaniah	Zaniahs	Vir	184.9750	-0.6667	3.89	0.03
+Syrma	Syrma	Sirma	Vir	214.0000	-6.0006	4.07	0.52
+YedPrior	Yed Prior	Jeds Priors	Oph	243.5875	-3.6944	2.73	1.58
+YedPosterior	Yed Posterior	Jeds Posteriors	Oph	244.5792	-4.6925	3.23	0.96
+ZetaOph	Zeta Ophiuchi	Čūskneša Zeta	Oph	249.2917	-10.5672	2.54	0.02
+KappaOph	Kappa Ophiuchi	Čūskneša Kapa	Oph	254.4167	9.3750	3.19	1.15
+NuOph	Nu Ophiuchi	Čūskneša Nī	Oph	269.7583	-9.7736	3.32	0.99
+ThetaOph	Theta Ophiuchi	Čūskneša Teta	Oph	260.5000	-24.9994	3.27	-0.22
+Botein	Botein	Boteins	Ari	47.9083	19.7267	4.35	1.03
+Mesarthim	Mesarthim	Mesartims	Ari	28.3833	19.2939	3.88	-0.04
+Homam	Homam	Homams	Peg	340.3667	10.8314	3.41	-0.09
+Biham	Biham	Bihams	Peg	332.5500	6.1978	3.52	0.08
+Sadalbari	Sadalbari	Sadalbari	Peg	342.5000	24.6017	3.51	0.93
+Skat	Skat	Skats	Aqr	343.6625	-15.8208	3.27	0.05
+Albali	Albali	Albali	Aqr	311.9208	-9.4958	3.78	0.00
+Sadachbia	Sadachbia	Sadahbija	Aqr	335.4125	-1.3872	3.86	-0.05
+ZetaAqr	Zeta Aquarii	Ūdensvīra Zeta	Aqr	337.2083	-0.0200	3.65	0.42
+EtaAqr	Eta Aquarii	Ūdensvīra Eta	Aqr	338.8375	-0.1175	4.04	-0.10
+Algedi	Algedi	Algedi	Cap	304.5125	-12.5447	3.58	1.07
+Nashira	Nashira	Našira	Cap	325.0208	-16.6622	3.69	0.32
+ZetaCap	Zeta Capricorni	Mežāža Zeta	Cap	321.6667	-22.4114	3.77	1.00
+PsiCap	Psi Capricorni	Mežāža Psī	Cap	311.5250	-25.2708	4.13	0.42
+OmegaCap	Omega Capricorni	Mežāža Omega	Cap	312.9542	-26.9192	4.12	1.65
+KullatNunu	Kullat Nunu	Zivju Eta	Psc	22.8708	15.3458	3.62	0.97
+Alrescha	Alrescha	Alreša	Psc	30.5125	2.7636	3.82	0.02
+GammaPsc	Gamma Piscium	Zivju Gamma	Psc	349.2917	3.2822	3.70	0.92
+OmegaPsc	Omega Piscium	Zivju Omega	Psc	359.8292	6.8633	4.03	0.42
+IotaPsc	Iota Piscium	Zivju Jota	Psc	354.9875	5.6264	4.13	0.51
+Tarf	Tarf	Tarfs	Cnc	124.1292	9.1856	3.53	1.48
+AsellusAustralis	Asellus Australis	Vēža Delta	Cnc	131.1708	18.1544	3.94	1.08
+IotaCnc	Iota Cancri	Vēža Jota	Cnc	131.6750	28.7600	4.03	1.01
+Acubens	Acubens	Akubenss	Cnc	134.6208	11.8578	4.26	0.14
+AsellusBorealis	Asellus Borealis	Vēža Gamma	Cnc	130.8208	21.4686	4.66	0.02
+GammaHya	Gamma Hydrae	Hidras Gamma	Hya	199.7292	-23.1714	2.99	0.92
+ZetaHya	Zeta Hydrae	Hidras Zeta	Hya	133.8500	5.9456	3.11	1.00
+NuHya	Nu Hydrae	Hidras Nī	Hya	162.4042	-16.1936	3.11	1.25
+PiHya	Pi Hydrae	Hidras Pī	Hya	211.5917	-26.6822	3.25	1.12
+EpsHya	Ashlesha	Hidras Epsilons	Hya	131.6958	6.4189	3.38	0.68
+XiHya	Xi Hydrae	Hidras Ksī	Hya	173.2500	-31.8575	3.54	0.94
+LambdaHya	Lambda Hydrae	Hidras Lambda	Hya	152.6458	-12.3542	3.61	1.01
+MuHya	Mu Hydrae	Hidras Mī	Hya	156.5208	-16.8364	3.83	1.44
+SigmaLib	Brachium	Svaru Sigma	Lib	226.0167	-25.2819	3.25	1.67
+GammaLib	Zubenelhakrabi	Svaru Gamma	Lib	233.8833	-14.7894	3.91	1.01
+Zaurak	Zaurak	Zauraks	Eri	59.5083	-13.5086	2.97	1.59
+Acamar	Acamar	Akamars	Eri	44.5667	-40.3047	2.88	0.14
+Rana	Rana	Rana	Eri	55.8125	-9.7633	3.52	0.92
+EpsEri	Ran	Eridānas Epsilons	Eri	53.2333	-9.4583	3.72	0.88
+EtaEri	Azha	Azha	Eri	44.1083	-8.8981	3.89	1.11
+Tau4Eri	Tau4 Eridani	Eridānas Tau	Eri	49.8792	-21.7578	3.70	1.62
+Upsilon4Eri	Upsilon4 Eridani	Eridānas Ipsilons	Eri	64.4750	-33.7983	3.55	-0.11
+PhiEri	Phi Eridani	Eridānas Fī	Eri	34.1292	-51.5122	3.56	-0.12
+ChiEri	Chi Eridani	Eridānas Hī	Eri	28.9875	-51.6089	3.69	0.85
+Mira	Mira	Mira	Cet	34.8375	-2.9775	3.04	1.42
+BatenKaitos	Baten Kaitos	Batens Kaitoss	Cet	27.8667	-10.3350	3.74	1.14
+DenebAlgenubi	Deneb Algenubi	Vaļa Eta	Cet	17.1458	-10.1822	3.46	1.16
+Kaffaljidhma	Kaffaljidhma	Vaļa Gamma	Cet	40.8250	3.2358	3.47	0.09
+TauCet	Tau Ceti	Vaļa Tau	Cet	26.0167	-15.9375	3.49	0.72
+IotaCet	Iota Ceti	Vaļa Jota	Cet	4.8583	-8.8239	3.56	1.22
+ThetaCet	Theta Ceti	Vaļa Teta	Cet	21.0042	-8.1833	3.60	1.06
+Furud	Furud	Furuds	CMa	95.0792	-30.0633	3.02	-0.18
+Omicron2CMa	Omicron2 Canis Majoris	Lielā Suņa Omikrons	CMa	105.7542	-23.8333	3.02	-0.08
+Muliphein	Muliphein	Mulifeins	CMa	105.9375	-15.6333	4.11	-0.12
+PiPup	Pi Puppis	Kuģa Pakaļgala Pī	Pup	109.2875	-37.0975	2.71	1.62
+RhoPup	Tureis	Tureiss	Pup	121.8875	-24.3042	2.83	0.43
+TauPup	Tau Puppis	Kuģa Pakaļgala Tau	Pup	102.4833	-50.6147	2.94	1.20
+NuPup	Nu Puppis	Kuģa Pakaļgala Nī	Pup	99.4417	-43.1958	3.17	-0.11
+SigmaPup	Sigma Puppis	Kuģa Pakaļgala Sigma	Pup	112.3083	-43.3014	3.25	1.51
+XiPup	Azmidi	Azmidi	Pup	117.3250	-24.8597	3.34	1.24
+GammaVel	Regor	Regors	Vel	122.3833	-47.3367	1.75	-0.22
+MuVel	Mu Velorum	Buru Mī	Vel	161.6917	-49.4203	2.69	0.90
+PhiVel	Phi Velorum	Buru Fī	Vel	149.2167	-54.5678	3.52	-0.08
+PsiVel	Psi Velorum	Buru Psī	Vel	142.6750	-40.4667	3.60	0.36
+ThetaCar	Theta Carinae	Ķīļa Teta	Car	160.7375	-64.3944	2.74	-0.22
+UpsilonCar	Upsilon Carinae	Ķīļa Ipsilons	Car	146.7750	-65.0719	2.97	0.27
+OmegaCar	Omega Carinae	Ķīļa Omega	Car	153.4333	-70.0378	3.29	-0.07
+PPupCar	PP Carinae	Ķīļa P	Car	158.0042	-61.6853	3.32	-0.14
+AlphaCenB	Toliman	Tolimans	Cen	219.8958	-60.8372	1.33	0.88
+EpsCen	Epsilon Centauri	Kentaura Epsilons	Cen	204.9708	-53.4664	2.29	-0.22
+EtaCen	Eta Centauri	Kentaura Eta	Cen	218.8750	-42.1578	2.33	-0.19
+ZetaCen	Leepwal	Kentaura Zeta	Cen	208.8833	-47.2883	2.55	-0.22
+DeltaCen	Delta Centauri	Kentaura Delta	Cen	182.0917	-50.7225	2.58	-0.12
+IotaCen	Iota Centauri	Kentaura Jota	Cen	200.1500	-36.7122	2.75	0.04
+LambdaCen	Lambda Centauri	Kentaura Lambda	Cen	173.9458	-63.0197	3.11	-0.04
+KappaCen	Kappa Centauri	Kentaura Kapa	Cen	224.7917	-42.1042	3.13	-0.20
+BetaTrA	Beta Trianguli Australis	Dienvidu Trijstūra Beta	TrA	238.7875	-63.4308	2.83	0.29
+GammaTrA	Gamma Trianguli Australis	Dienvidu Trijstūra Gamma	TrA	229.7292	-68.6794	2.87	0.00
+BetaPav	Beta Pavonis	Pāva Beta	Pav	311.2375	-66.2033	3.42	0.16
+DeltaPav	Delta Pavonis	Pāva Delta	Pav	302.1833	-66.1819	3.55	0.76
+GammaGru	Aldhanab	Dzērves Gamma	Gru	328.4833	-37.3647	3.00	-0.12
+EpsGru	Epsilon Gruis	Dzērves Epsilons	Gru	342.1375	-51.3169	3.49	0.08
+IotaGru	Iota Gruis	Dzērves Jota	Gru	347.5917	-45.2467	3.88	1.02
+BetaPhe	Beta Phoenicis	Fēniksa Beta	Phe	16.5208	-46.7183	3.32	0.89
+GammaPhe	Gamma Phoenicis	Fēniksa Gamma	Phe	22.0917	-43.3183	3.41	1.57
+AlphaTuc	Alpha Tucanae	Tukāna Alfa	Tuc	334.6250	-60.2597	2.87	1.39
+AlphaHyi	Alpha Hydri	Dienvidu Hidras Alfa	Hyi	29.6917	-61.5697	2.86	0.28
+BetaHyi	Beta Hydri	Dienvidu Hidras Beta	Hyi	6.4375	-77.2542	2.82	0.62
+GammaHyi	Gamma Hydri	Dienvidu Hidras Gamma	Hyi	56.8083	-74.2389	3.26	1.62
+AlphaDor	Alpha Doradus	Zelta Zivs Alfa	Dor	68.5000	-55.0450	3.30	-0.10
+AlphaCol	Phact	Fakts	Col	84.9125	-34.0742	2.65	-0.12
+BetaCol	Wazn	Vazns	Col	87.7417	-35.7683	3.12	1.16
+AlphaLup	Alpha Lupi	Vilka Alfa	Lup	220.4833	-47.3883	2.30	-0.20
+BetaLup	Beta Lupi	Vilka Beta	Lup	224.6333	-43.1339	2.68	-0.22
+GammaLup	Gamma Lupi	Vilka Gamma	Lup	233.7833	-41.1667	2.80	-0.20
+DeltaLup	Delta Lupi	Vilka Delta	Lup	230.3417	-40.6475	3.22	-0.22
+AlphaAra	Alpha Arae	Altāra Alfa	Ara	262.9583	-49.8761	2.84	-0.17
+BetaAra	Beta Arae	Altāra Beta	Ara	261.3250	-55.5300	2.85	1.46
+ZetaAra	Zeta Arae	Altāra Zeta	Ara	254.6542	-55.9903	3.12	1.60
+AlphaMus	Alpha Muscae	Mušas Alfa	Mus	189.2958	-69.1356	2.69	-0.20
+BetaMus	Beta Muscae	Mušas Beta	Mus	191.5708	-68.1081	3.04	-0.18
+AlphaInd	Alpha Indi	Indiāņa Alfa	Ind	309.3917	-47.2914	3.11	1.00
+CorCaroli	Cor Caroli	Kārļa Sirds	CVn	194.0083	38.3183	2.89	-0.12
+BetaCVn	Chara	Hara	CVn	188.4375	41.3575	4.24	0.59
+AlphaLyn	Alpha Lyncis	Lūša Alfa	Lyn	140.2625	34.3925	3.14	1.55
+BetaSge	Sham	Bultas Alfa	Sge	295.0250	18.0139	4.39	0.78
+GammaSge	Gamma Sagittae	Bultas Gamma	Sge	299.6875	19.4922	3.51	1.57
+AlphaVul	Anser	Lapsiņas Alfa	Vul	292.1750	24.6650	4.44	1.50
+AlphaLac	Alpha Lacertae	Ķirzakas Alfa	Lac	337.8208	50.2825	3.76	0.01
+PhiSgr	Phi Sagittarii	Strēlnieka Fī	Sgr	281.4125	-26.9908	3.17	-0.11
+TauSgr	Tau Sagittarii	Strēlnieka Tau	Sgr	286.7333	-27.6703	3.32	1.19
+EtaSgr	Eta Sagittarii	Strēlnieka Eta	Sgr	274.4083	-36.7617	3.10	1.56
+ZetaCyg	Zeta Cygni	Gulbja Zeta	Cyg	318.2333	30.2269	3.21	0.99
+EtaCyg	Eta Cygni	Gulbja Eta	Cyg	299.0750	35.0833	3.89	1.03
+KappaCyg	Kappa Cygni	Gulbja Kapa	Cyg	289.2750	53.3683	3.80	0.96
+Iota2Cyg	Iota2 Cygni	Gulbja Jota	Cyg	292.4250	51.7297	3.76	0.14
+BetaSer	Beta Serpentis	Čūskas Beta	Ser	236.5458	15.4219	3.65	0.06
+EtaSer	Eta Serpentis	Čūskas Eta	Ser	275.3292	-2.8989	3.23	0.94
+MuSer	Mu Serpentis	Čūskas Mī	Ser	237.4042	-3.4303	3.54	-0.04
+EpsPsA	Epsilon Piscis Austrini	Dienvidu Zivs Epsilons	PsA	340.1625	-27.0436	4.18	-0.11
+DeltaPsA	Delta Piscis Austrini	Dienvidu Zivs Delta	PsA	343.9875	-32.5397	4.20	0.92
+BetaPsA	Beta Piscis Austrini	Dienvidu Zivs Beta	PsA	337.8750	-32.3461	4.29	0.01
+IotaPsA	Iota Piscis Austrini	Dienvidu Zivs Jota	PsA	326.2333	-33.0258	4.35	-0.05
+BetaCom	Beta Comae Berenices	Berenikes Matu Beta	Com	197.9667	27.8781	4.26	0.57
+Diadem	Diadem	Diadēma	Com	197.4958	17.5294	4.32	0.45
+AlphaCrt	Alkes	Alkess	Crt	164.9417	-18.2989	4.08	1.09
+DeltaCrt	Delta Crateris	Kausa Delta	Crt	169.8333	-14.7786	3.56	1.12
+AlphaSex	Alpha Sextantis	Sekstanta Alfa	Sex	151.9833	-0.3717	4.48	-0.04
+AlphaMon	Alpha Monocerotis	Vienradža Alfa	Mon	115.3125	-9.5511	3.94	1.02
+BetaMon	Beta Monocerotis	Vienradža Beta	Mon	97.2042	-7.0331	3.76	-0.10
+AlphaSct	Alpha Scuti	Vairoga Alfa	Sct	278.8000	-8.2442	3.85	1.33
+AlphaEqu	Kitalpha	Kitalfa	Equ	318.9542	5.2478	3.92	0.53
+AlphaCae	Alpha Caeli	Grebļa Alfa	Cae	70.1417	-41.8639	4.44	0.34
+AlphaHor	Alpha Horologii	Pulksteņa Alfa	Hor	63.5000	-42.2944	3.85	1.08
+AlphaRet	Alpha Reticuli	Tīkliņa Alfa	Ret	63.6042	-62.4739	3.33	0.91
+AlphaPic	Alpha Pictoris	Gleznotāja Alfa	Pic	102.0458	-61.9414	3.24	0.21
+BetaVol	Beta Volantis	Lidojošās Zivs Beta	Vol	126.4333	-66.1367	3.77	1.13
+GammaVol	Gamma2 Volantis	Lidojošās Zivs Gamma	Vol	107.1875	-70.4992	3.78	0.99
+AlphaCir	Alpha Circini	Cirkuļa Alfa	Cir	220.6250	-64.9750	3.19	0.24
+AlphaTel	Alpha Telescopii	Teleskopa Alfa	Tel	276.7417	-45.9683	3.49	-0.18
+AlphaAps	Alpha Apodis	Paradīzes Putna Alfa	Aps	221.9667	-79.0447	3.83	1.43
+GammaAps	Gamma Apodis	Paradīzes Putna Gamma	Aps	248.3625	-78.8972	3.87	0.92
+AlphaOct	Nu Octantis	Oktanta Nī	Oct	325.3708	-77.3900	3.73	0.99
+AlphaFor	Dalim	Krāsns Alfa	For	48.0167	-28.9875	3.80	0.51
+AlphaScl	Alpha Sculptoris	Tēlnieka Alfa	Scl	14.6500	-29.3575	4.30	-0.16
+AlphaPyx	Alpha Pyxidis	Kompasa Alfa	Pyx	130.9000	-33.1864	3.68	-0.18
+AlphaAnt	Alpha Antliae	Sūkņa Alfa	Ant	156.7875	-31.0678	4.28	1.44
+AlphaCrA	Meridiana	Dienvidu Kroņa Alfa	CrA	287.3667	-37.9044	4.11	0.04
+BetaCrA	Beta Coronae Australis	Dienvidu Kroņa Beta	CrA	287.5083	-39.3408	4.10	1.19
+Gamma2Nor	Gamma2 Normae	Leņķmēra Gamma	Nor	244.9583	-50.1556	4.01	1.08
+BetaCam	Beta Camelopardalis	Žirafes Beta	Cam	75.8542	60.4422	4.03	0.92
+AlphaCam	Alpha Camelopardalis	Žirafes Alfa	Cam	73.5125	66.3428	4.26	0.03
+MuLep	Mu Leporis	Zaķa Mī	Lep	78.2333	-16.2056	3.29	-0.11
+EpsLep	Epsilon Leporis	Zaķa Epsilons	Lep	76.3667	-22.3711	3.19	1.46
+ZetaLep	Zeta Leporis	Zaķa Zeta	Lep	86.7375	-14.8219	3.55	0.10
+EtaLep	Eta Leporis	Zaķa Eta	Lep	89.1000	-14.1678	3.71	0.33
+GammaLep	Gamma Leporis	Zaķa Gamma	Lep	86.1167	-22.4483	3.59	0.47
+DeltaLep	Delta Leporis	Zaķa Delta	Lep	87.8292	-20.8792	3.76	0.99
+ZetaUMaB	Alcor	Alkors	UMa	201.3083	54.9881	3.99	0.16
+ThetaUMa	Theta Ursae Majoris	Lielā Lāča Teta	UMa	143.2125	51.6772	3.17	0.46
+LambdaUMa	Tania Borealis	Ziemeļu Tanija	UMa	154.2750	42.9144	3.45	0.03
+XiUMa	Alula Australis	Dienvidu Alula	UMa	169.5458	31.5292	3.79	0.59
+KappaUMa	Alkaphrah	Lielā Lāča Kapa	UMa	135.9083	47.1567	3.57	0.00
+ChiUMa	Taiyangshou	Lielā Lāča Hī	UMa	176.5125	47.7794	3.69	1.18
+UpsilonUMa	Upsilon Ursae Majoris	Lielā Lāča Ipsilons	UMa	147.7458	59.0386	3.78	0.29
+MuCep	Garnet Star	Granātzvaigzne	Cep	325.8750	58.7800	4.08	2.35
+51And	Nembus	Andromedas 51	And	24.5000	48.6283	3.59	1.28
+OmicronAnd	Omicron Andromedae	Andromedas Omikrons	And	345.4792	42.3261	3.62	-0.09
+LambdaAnd	Lambda Andromedae	Andromedas Lambda	And	354.3917	46.4581	3.81	1.01
