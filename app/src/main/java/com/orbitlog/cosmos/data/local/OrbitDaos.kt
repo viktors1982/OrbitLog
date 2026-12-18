@@ -14,7 +14,7 @@ interface ObservationDao {
     @Query("SELECT * FROM observations ORDER BY timestampMs DESC")
     suspend fun getAllDesc(): List<ObservationEntity>
 
-    @Query("SELECT DISTINCT targetId FROM observations WHERE targetId LIKE 'M%'")
+    @Query("SELECT DISTINCT targetId FROM observations WHERE targetId GLOB 'M[0-9]*'")
     fun observeObservedMessierIds(): Flow<List<String>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

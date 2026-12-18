@@ -166,4 +166,54 @@ class AstronomyEphemerisEngineTest {
         assertTrue(byId.getValue(PlanetId.SATURN).distanceAu in 7.8..11.2)
         assertTrue(byId.getValue(PlanetId.NEPTUNE).distanceAu in 28.0..32.0)
     }
+
+    @Test
+    fun sunDarknessPhaseAgreesExactlyWithTwilightSunsetBoundary() {
+        val decDay = Instant.parse("2026-12-18T12:00:00Z").toEpochMilli()
+        val summary = AstronomyEphemerisEngine.computeTwilightSummary(
+            epochMillis = decDay,
+            latitudeDeg = ObserverLocation.DEFAULT_LAT,
+            longitudeDeg = ObserverLocation.DEFAULT_LON
+        )
+        val sunset = summary.sunsetMs!!
+        val beforeSunset = AstronomyEphemerisEngine.computeSun(sunset - 90_000L, ObserverLocation.DEFAULT_LAT, ObserverLocation.DEFAULT_LON)
+        val afterSunset = AstronomyEphemerisEngine.computeSun(sunset + 90_000L, ObserverLocation.DEFAULT_LAT, ObserverLocation.DEFAULT_LON)
+        assertEquals(SkyDarknessPhase.DAYLIGHT, beforeSunset.currentPhase)
+        assertEquals(SkyDarknessPhase.CIVIL_TWILIGHT, afterSunset.currentPhase)
+    }
+
+    @Test
+    fun venusAndMercuryPhaseAngleMagnitudesStayPhysicallyRealisticYearRound() {
+        val start = Instant.parse("2026-01-01T00:00:00Z").toEpochMilli()
+        for (day in 0..365 step 15) {
+            val t = start + day * 86_400_000L
+            val planets = AstronomyEphemerisEngine.computePlanets(t, ObserverLocation.DEFAULT_LAT, ObserverLocation.DEFAULT_LON)
+                .associateBy { it.planet }
+            val venusMag = planets.getValue(PlanetId.VENUS).approxMagnitude
+            val mercuryMag = planets.getValue(PlanetId.MERCURY).approxMagnitude
+            assertTrue("Venus magnitude out of physical range [-4.95, -3.0]: $venusMag", venusMag in -4.95..-3.0)
+            assertTrue("Mercury magnitude out of physical range [-2.5, +6.5]: $mercuryMag", mercuryMag in -2.5..6.5)
+        }
+    }
+
+    @Test
+    fun southernHemisphereSydneyComputesWinterDarkSkyAndSummerTwilightCleanly() {
+        val sydneyLat = -33.8688
+        val sydneyLon = 151.2093
+        val juneNight = Instant.parse("2026-06-21T12:00:00Z").toEpochMilli()
+        val winter = AstronomyEphemerisEngine.computeTwilightSummary(juneNight, sydneyLat, sydneyLon)
+        assertFalse(winter.isWhiteNight)
+        assertFalse(winter.isMidnightSun)
+        assertFalse(winter.isPolarNight)
+        assertTrue("Sydney June winter should have >600 min true dark sky, got ${winter.trueDarkSkyDurationMinutes}", winter.trueDarkSkyDurationMinutes >= 600)
+        assertNotNull(winter.sunsetMs)
+        assertNotNull(winter.sunriseMs)
+        assertTrue(winter.sunsetMs!! < winter.sunriseMs!!)
+
+        val decNight = Instant.parse("2026-12-21T12:00:00Z").toEpochMilli()
+        val summer = AstronomyEphemerisEngine.computeTwilightSummary(decNight, sydneyLat, sydneyLon)
+        assertFalse(summer.isWhiteNight)
+        assertFalse(summer.isMidnightSun)
+        assertTrue("Sydney December summer should still reach astronomical dark sky, got ${summer.trueDarkSkyDurationMinutes}", summer.trueDarkSkyDurationMinutes >= 300)
+    }
 }

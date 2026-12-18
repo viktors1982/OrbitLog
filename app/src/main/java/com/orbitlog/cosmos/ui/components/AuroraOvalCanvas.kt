@@ -110,22 +110,29 @@ fun AuroraOvalCanvas(
         )
 
         // Concentric geomagnetic latitude grid rings
+        val hemiSuffix = if (forecast.geomagneticLatDeg >= 0.0) "°N" else "°S"
         val gridCol = if (nightRed) OrbitColors.NightRedBorder else OrbitColors.OledBorder
         for (mlat in listOf(80.0, 70.0, 60.0, 50.0, 40.0)) {
             val r = mlatToRadius(mlat)
             drawCircle(color = gridCol, radius = r, center = Offset(cx, cy), style = Stroke(1.3f))
-            drawContext.canvas.nativeCanvas.drawText("${mlat.toInt()}°", cx, cy - r + 18f, labelPaint)
+            drawContext.canvas.nativeCanvas.drawText("${mlat.toInt()}$hemiSuffix", cx, cy - r + 18f, labelPaint)
         }
 
         // Geomagnetic pole cross
         drawCircle(color = auroraPrimary, radius = 4f, center = Offset(cx, cy))
 
-        // Observer geomagnetic position marker (placed along bottom-right European sector)
+        // Observer geomagnetic position marker (keep label cleanly inside canvas bounds)
         val obsR = mlatToRadius(forecast.geomagneticLatDeg)
         val obsPt = Offset(cx + obsR * 0.45f, cy + obsR * 0.89f)
         val markerCol = if (nightRed) OrbitColors.NightRedBright else OrbitColors.SolarAmber
         drawCircle(color = markerCol.copy(alpha = 0.30f), radius = 14f, center = obsPt)
         drawCircle(color = markerCol, radius = 6.5f, center = obsPt)
-        drawContext.canvas.nativeCanvas.drawText(siteLabel, obsPt.x + 12f, obsPt.y + 6f, sitePaint)
+        val textW = sitePaint.measureText(siteLabel)
+        val labelX = if (obsPt.x + 12f + textW <= size.width - 8f) {
+            obsPt.x + 12f
+        } else {
+            (obsPt.x - 12f - textW).coerceAtLeast(8f)
+        }
+        drawContext.canvas.nativeCanvas.drawText(siteLabel, labelX, obsPt.y + 6f, sitePaint)
     }
 }

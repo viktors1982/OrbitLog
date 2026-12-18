@@ -7,7 +7,9 @@ import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -78,6 +80,7 @@ fun SkyDomeCanvas(
     modifier: Modifier = Modifier
 ) {
     val nightRed = LocalNightVisionRed.current
+    val latestOnGestureChange by rememberUpdatedState(onGestureChange)
 
     // Precompute horizontal coordinates whenever timestamp (minute-quantized for smoothness) or location changes
     val timeBucket = epochMillis / 15_000L
@@ -155,7 +158,7 @@ fun SkyDomeCanvas(
                 detectTransformGestures { _, pan, zoom, rotation ->
                     // Dragging horizontally or two-finger twisting rotates azimuth smoothly
                     val deltaAz = (pan.x * 0.35f) + rotation
-                    onGestureChange(deltaAz, zoom)
+                    latestOnGestureChange(deltaAz, zoom)
                 }
             }
     ) {

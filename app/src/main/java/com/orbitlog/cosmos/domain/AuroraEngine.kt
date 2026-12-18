@@ -125,20 +125,48 @@ object AuroraEngine {
     }
 
     /**
-     * Parses public NOAA SWPC planetary K-index JSON array:
-     * `[ ["time_tag","Kp","a_running","station_count"], ["2026-12-18 18:00:00.000","4.33","32","8"], ... ]`
+     * Parses public NOAA SWPC planetary K-index JSON in either:
+     * - Array-of-arrays format:
+     *   `[ ["time_tag","Kp","a_running","station_count"], ["2026-12-18 18:00:00.000","4.33","32","8"] ]`
+     * - Modern array-of-objects format:
+     *   `[ {"time_tag":"2026-12-18T18:00:00","Kp":4.33,"a_running":32,"station_count":8} ]`
      * Returns the latest valid reading, or null if malformed/empty.
      */
     fun parseNoaaSwpcKpJson(rawJson: String): NoaaKpReading? {
         return runCatching {
             val root = JSONArray(rawJson)
-            if (root.length() < 2) return null
+            if (root.length() == 0) return null
             var latest: NoaaKpReading? = null
-            for (i in 1 until root.length()) {
+            for (i in 0 until root.length()) {
+                val obj = root.optJSONObject(i)
+                if (obj != null) {
+                    val timeTag = obj.optString("time_tag").trim()
+                    val kpRaw = when {
+                        obj.has("Kp") && !obj.isNull("Kp") -> obj.opt("Kp")
+                        obj.has("kp") && !obj.isNull("kp") -> obj.opt("kp")
+                        obj.has("kp_index") && !obj.isNull("kp_index") -> obj.opt("kp_index")
+                        else -> null
+                    }
+                    val kpVal = when (kpRaw) {
+                        is Number -> kpRaw.toDouble()
+                        is String -> kpRaw.trim().toDoubleOrNull()
+                        else -> null
+                    } ?: continue
+                    if (kpVal.isFinite() && kpVal in 0.0..9.0 && timeTag.isNotEmpty()) {
+                        latest = NoaaKpReading(timeTagUtc = timeTag, kpIndex = kpVal)
+                    }
+                    continue
+                }
                 val row = root.optJSONArray(i) ?: continue
                 if (row.length() < 2) continue
                 val timeTag = row.optString(0).trim()
-                val kpVal = row.optString(1).trim().toDoubleOrNull() ?: continue
+                if (timeTag.equals("time_tag", ignoreCase = true)) continue
+                val kpRaw = row.opt(1)
+                val kpVal = when (kpRaw) {
+                    is Number -> kpRaw.toDouble()
+                    is String -> kpRaw.trim().toDoubleOrNull()
+                    else -> null
+                } ?: continue
                 if (kpVal.isFinite() && kpVal in 0.0..9.0 && timeTag.isNotEmpty()) {
                     latest = NoaaKpReading(timeTagUtc = timeTag, kpIndex = kpVal)
                 }

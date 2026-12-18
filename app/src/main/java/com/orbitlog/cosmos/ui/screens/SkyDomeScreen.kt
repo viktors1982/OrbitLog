@@ -42,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -58,6 +59,7 @@ import com.orbitlog.cosmos.R
 import com.orbitlog.cosmos.data.model.PlanetVisibility
 import com.orbitlog.cosmos.data.prefs.OrbitSettings
 import com.orbitlog.cosmos.domain.AstronomyEphemerisEngine
+import com.orbitlog.cosmos.domain.HorizontalCoords
 import com.orbitlog.cosmos.domain.SatellitePassEngine
 import com.orbitlog.cosmos.ui.components.SkyDomeCanvas
 import com.orbitlog.cosmos.ui.localizedName
@@ -65,8 +67,11 @@ import com.orbitlog.cosmos.ui.theme.LocalNightVisionRed
 import com.orbitlog.cosmos.ui.theme.OrbitColors
 import com.orbitlog.cosmos.util.AppLocaleManager
 import com.orbitlog.cosmos.util.OrbitFormatUtils
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 @Composable
@@ -108,15 +113,28 @@ fun SkyDomeScreen(
             return@DisposableEffect onDispose {}
         }
         val rotMatrix = FloatArray(9)
+        val remappedMatrix = FloatArray(9)
         val orient = FloatArray(3)
         val listener = object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent) {
                 SensorManager.getRotationMatrixFromVector(rotMatrix, event.values)
-                SensorManager.getOrientation(rotMatrix, orient)
+                // Remap axes when held upright toward the sky to avoid pitch gimbal-lock azimuth jumps
+                val activeMatrix = if (abs(rotMatrix[8]) < 0.5f) {
+                    SensorManager.remapCoordinateSystem(
+                        rotMatrix,
+                        SensorManager.AXIS_X,
+                        SensorManager.AXIS_Z,
+                        remappedMatrix
+                    )
+                    remappedMatrix
+                } else {
+                    rotMatrix
+                }
+                SensorManager.getOrientation(activeMatrix, orient)
                 val az = ((Math.toDegrees(orient[0].toDouble()) + 360.0) % 360.0).toFloat()
                 // Smooth low-pass interpolation to prevent jitter
                 val diff = ((az - azimuthOffsetDeg + 540f) % 360f) - 180f
-                azimuthOffsetDeg = (azimuthOffsetDeg + diff * 0.18f + 360f) % 360f
+                azimuthOffsetDeg = (((azimuthOffsetDeg + diff * 0.18f) % 360f) + 360f) % 360f
             }
 
             override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
@@ -139,11 +157,13 @@ fun SkyDomeScreen(
     }
 
     val tles by container.repository.observeTles().collectAsStateWithLifecycle(initialValue = container.repository.bundledTles)
-    val nextIssTrack = remember(tles, location, nowMs / 600_000L) {
+    val nextIssTrack by produceState(initialValue = emptyList<HorizontalCoords>(), tles, location, nowMs / 600_000L) {
         val iss = tles.firstOrNull { it.noradId == 25544 } ?: tles.firstOrNull()
-        if (iss != null) {
-            SatellitePassEngine.predictPasses(iss, nowMs, location.latitudeDeg, location.longitudeDeg, windowHours = 24, maxPasses = 3)
-                .firstOrNull()?.trackPoints.orEmpty()
+        value = if (iss != null) {
+            withContext(Dispatchers.Default) {
+                SatellitePassEngine.predictPasses(iss, nowMs, location.latitudeDeg, location.longitudeDeg, windowHours = 24, maxPasses = 3)
+                    .firstOrNull()?.trackPoints.orEmpty()
+            }
         } else emptyList()
     }
 
@@ -211,7 +231,8 @@ fun SkyDomeScreen(
                         isLatvian = isLv,
                         onGestureChange = { dAz, zoom ->
                             if (!compassEnabled) {
-                                azimuthOffsetDeg = (azimuthOffsetDeg - dAz + 360f) % 360f
+                                // Positive pan.x / clockwise twist increases azimuthOffsetDeg so sky rotates with finger
+                                azimuthOffsetDeg = (((azimuthOffsetDeg + dAz) % 360f) + 360f) % 360f
                             }
                             zoomScale = (zoomScale * zoom).coerceIn(1.0f, 2.8f)
                         }
@@ -246,7 +267,7 @@ fun SkyDomeScreen(
                             onClick = { showGrid = !showGrid },
                             label = { Text(stringResource(R.string.sky_layer_grid), fontSize = 11.sp) }
                         )
-                        if (zoomScale > 1.05f || azimuthOffsetDeg > 1f) {
+                        if (zoomScale > 1.05f || (azimuthOffsetDeg > 1f && azimuthOffsetDeg < 359f)) {
                             AssistChip(
                                 onClick = {
                                     zoomScale = 1f
@@ -269,7 +290,7 @@ fun SkyDomeScreen(
                             Icon(Icons.Filled.Schedule, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
                             Spacer(Modifier.width(6.dp))
                             Text(
-                                text = stringResource(R.string.sky_time_offset, OrbitFormatUtils.formatHoursOffset(timeOffsetHours)),
+                                text = stringResource(R.string.sky_time_offset, OrbitFormatUtils.formatHoursOffset(timeOffsetHours, isLv)),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontFamily = FontFamily.Monospace
                             )

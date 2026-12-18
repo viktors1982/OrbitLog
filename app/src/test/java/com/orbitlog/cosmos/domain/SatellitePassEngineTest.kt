@@ -96,8 +96,80 @@ class SatellitePassEngineTest {
         assertTrue(kpResult.exceptionOrNull() is NetworkOptInDisabledException)
 
         assertTrue(OptInNetworkClient.isHostAllowed("https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle"))
+        assertTrue(OptInNetworkClient.isHostAllowed("https://www.celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle"))
         assertTrue(OptInNetworkClient.isHostAllowed("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"))
         assertFalse(OptInNetworkClient.isHostAllowed("http://celestrak.org/insecure"))
         assertFalse(OptInNetworkClient.isHostAllowed("https://analytics.example.com/track"))
+
+        // Verify allowlist-checked redirect resolution
+        assertEquals(
+            "https://www.celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle",
+            OptInNetworkClient.resolveAllowedRedirect(
+                "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle",
+                "https://www.celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle"
+            )
+        )
+        assertEquals(
+            "https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=tle",
+            OptInNetworkClient.resolveAllowedRedirect(
+                "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle",
+                "/NORAD/elements/gp.php?GROUP=visual&FORMAT=tle"
+            )
+        )
+        assertEquals(
+            null,
+            OptInNetworkClient.resolveAllowedRedirect(
+                "https://celestrak.org/NORAD/elements/gp.php",
+                "https://tracker.evil.example/steal"
+            )
+        )
+        assertEquals(
+            null,
+            OptInNetworkClient.resolveAllowedRedirect(
+                "https://celestrak.org/NORAD/elements/gp.php",
+                "http://celestrak.org/downgraded"
+            )
+        )
+    }
+
+    private fun withValidChecksum(prefix68: String): String {
+        val padded = prefix68.padEnd(68, ' ').substring(0, 68)
+        val cs = SatellitePassEngine.computeChecksum(padded)
+        return padded + cs.toString()
+    }
+
+    @Test
+    fun indentedMolniyaHeoAndEarthImpactingTlesAreHandledCorrectly() {
+        // Leading spaces from copied text must parse cleanly
+        val indented = SatellitePassEngine.parseSingleTle("  ISS (ZARYA)  ", "   $issLine1  ", "  $issLine2 ")
+        assertTrue("Indented TLE should parse cleanly", indented is TleParseResult.Valid)
+
+        // High-eccentricity Molniya orbit (e=0.74, mm=2.006 rev/day)
+        val molL1 = withValidChecksum("1 99001U 26001A   26351.50000000  .00000100  00000-0  00000-0 0  999")
+        val molL2 = withValidChecksum("2 99001  63.4000 120.0000 7400000 270.0000  15.0000  2.0060000001000")
+        val molRes = SatellitePassEngine.parseSingleTle("MOLNIYA TEST", molL1, molL2)
+        assertTrue("Valid Molniya TLE must parse: $molRes", molRes is TleParseResult.Valid)
+        val molTle = (molRes as TleParseResult.Valid).tle
+        val molPos = SatellitePassEngine.propagate(molTle, molTle.epochMillis, ObserverLocation.DEFAULT_LAT, ObserverLocation.DEFAULT_LON)
+        assertTrue("Molniya altitude should be finite and realistic (400..42000 km), got ${molPos.altitudeKm}", molPos.altitudeKm in 400.0..42_000.0)
+        assertTrue(molPos.elevationDeg.isFinite() && molPos.azimuthDeg.isFinite())
+
+        // High-altitude HEO orbit with mm = 0.30 rev/day (< 0.5) must NOT be clamped to 0.5!
+        val heoL1 = withValidChecksum("1 99002U 26002A   26351.50000000  .00000000  00000-0  00000-0 0  999")
+        val heoL2 = withValidChecksum("2 99002  28.5000  45.0000 0010000  90.0000 180.0000  0.3000000000100")
+        val heoRes = SatellitePassEngine.parseSingleTle("HEO TEST", heoL1, heoL2)
+        assertTrue("Valid HEO (mm=0.30) must parse: $heoRes", heoRes is TleParseResult.Valid)
+        val heoTle = (heoRes as TleParseResult.Valid).tle
+        val heoPos = SatellitePassEngine.propagate(heoTle, heoTle.epochMillis, ObserverLocation.DEFAULT_LAT, ObserverLocation.DEFAULT_LON)
+        // Semi-major axis for 0.30 rev/day is ~94,000 km -> altitude ~87,000 km (whereas clamped 0.5 would be ~60,000 km)
+        assertTrue("HEO mm=0.30 altitude should be ~87,000 km (unclamped), got ${heoPos.altitudeKm}", heoPos.altitudeKm > 80_000.0)
+
+        // Physically impossible Earth-impacting orbit (mm=15.0, e=0.90 -> perigee ~680 km inside Earth!)
+        val badOrbitL1 = withValidChecksum("1 99003U 26003A   26351.50000000  .00000000  00000-0  00000-0 0  999")
+        val badOrbitL2 = withValidChecksum("2 99003  51.6000 100.0000 9000000 100.0000  10.0000 15.0000000000100")
+        assertTrue(
+            "Earth-impacting perigee TLE must be rejected",
+            SatellitePassEngine.parseSingleTle("CRASH", badOrbitL1, badOrbitL2) is TleParseResult.Invalid
+        )
     }
 }

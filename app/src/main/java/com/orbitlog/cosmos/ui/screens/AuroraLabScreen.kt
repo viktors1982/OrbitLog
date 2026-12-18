@@ -40,6 +40,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -74,6 +75,9 @@ import com.orbitlog.cosmos.ui.localizedName
 import com.orbitlog.cosmos.ui.theme.LocalNightVisionRed
 import com.orbitlog.cosmos.ui.theme.OrbitColors
 import com.orbitlog.cosmos.util.AppLocaleManager
+import com.orbitlog.cosmos.util.OrbitFormatUtils
+import com.orbitlog.cosmos.widget.OrbitLogGlanceWidget
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -112,6 +116,7 @@ fun AuroraLabScreen(
     // Calibrated Relative SQM / Bortle state
     var bortleClass by remember(settings.manualBortleClass) { mutableIntStateOf(settings.manualBortleClass) }
     var sqmOffset by remember(settings.sqmCalibrationOffset) { mutableFloatStateOf(settings.sqmCalibrationOffset.toFloat()) }
+    var cameraSampleMpsas by remember { mutableStateOf<Double?>(null) }
     var showCameraSampler by remember { mutableStateOf(false) }
 
     val camPermDeniedMsg = stringResource(R.string.sqm_camera_permission_needed)
@@ -121,10 +126,18 @@ fun AuroraLabScreen(
         if (granted) showCameraSampler = true else onShowMessage(camPermDeniedMsg)
     }
 
+    var sunTickMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(60_000L)
+            sunTickMs = System.currentTimeMillis()
+        }
+    }
+
     val netDisabledMsg = stringResource(R.string.passes_network_disabled)
-    val currentSun = remember(settings.observerLatDeg, settings.observerLonDeg) {
+    val currentSun = remember(sunTickMs / 60_000L, settings.observerLatDeg, settings.observerLonDeg) {
         AstronomyEphemerisEngine.computeSun(
-            System.currentTimeMillis(),
+            sunTickMs,
             settings.observerLatDeg,
             settings.observerLonDeg
         )
@@ -213,11 +226,16 @@ fun AuroraLabScreen(
                             color = tierColor
                         )
 
+                        val signedOvalBoundary = if (auroraForecast.geomagneticLatDeg >= 0.0) {
+                            auroraForecast.ovalEquatorwardBoundaryMlatDeg
+                        } else {
+                            -auroraForecast.ovalEquatorwardBoundaryMlatDeg
+                        }
                         Text(
                             text = stringResource(
                                 R.string.aurora_mlat_label,
-                                String.format(Locale.US, "%.1f°N", auroraForecast.geomagneticLatDeg),
-                                String.format(Locale.US, "%.1f°N", auroraForecast.ovalEquatorwardBoundaryMlatDeg)
+                                OrbitFormatUtils.formatLatSignedHemisphere(auroraForecast.geomagneticLatDeg, isLv),
+                                OrbitFormatUtils.formatLatSignedHemisphere(signedOvalBoundary, isLv)
                             ),
                             style = MaterialTheme.typography.labelSmall,
                             fontFamily = FontFamily.Monospace,
@@ -225,13 +243,12 @@ fun AuroraLabScreen(
                         )
 
                         Text(
-                            text = String.format(
-                                Locale.US,
-                                "%s Thresholds: Horizon ≥ Kp %.1f · Arcs ≥ Kp %.1f · Overhead ≥ Kp %.1f",
+                            text = stringResource(
+                                R.string.aurora_thresholds_label,
                                 settings.observerLabel,
-                                auroraForecast.minKpForHorizon,
-                                auroraForecast.minKpForArcs,
-                                auroraForecast.minKpForOverhead
+                                String.format(Locale.US, "%.1f", auroraForecast.minKpForHorizon),
+                                String.format(Locale.US, "%.1f", auroraForecast.minKpForArcs),
+                                String.format(Locale.US, "%.1f", auroraForecast.minKpForOverhead)
                             ),
                             style = MaterialTheme.typography.labelSmall,
                             fontFamily = FontFamily.Monospace,
@@ -258,7 +275,10 @@ fun AuroraLabScreen(
                             value = kpSlider,
                             onValueChange = { kpSlider = (it * 10f).roundToInt() / 10f },
                             onValueChangeFinished = {
-                                scope.launch { container.repository.saveSimulatedKp(kpSlider.toDouble()) }
+                                scope.launch {
+                                    container.repository.saveSimulatedKp(kpSlider.toDouble())
+                                    runCatching { OrbitLogGlanceWidget.refreshAll(context) }
+                                }
                             },
                             valueRange = 0f..9f
                         )
@@ -276,6 +296,7 @@ fun AuroraLabScreen(
                                     isFetchingKp = false
                                     res.onSuccess { kp ->
                                         kpSlider = kp.toFloat()
+                                        runCatching { OrbitLogGlanceWidget.refreshAll(context) }
                                         onShowMessage(
                                             context.getString(R.string.aurora_noaa_updated, String.format(Locale.US, "%.2f", kp))
                                         )
@@ -364,7 +385,12 @@ fun AuroraLabScreen(
                             listOf(1.4, 1.8, 2.0, 2.8, 4.0, 5.6, 8.0).forEach { fVal ->
                                 FilterChip(
                                     selected = kotlin.math.abs(apertureFStop - fVal) < 0.05,
-                                    onClick = { apertureFStop = fVal },
+                                    onClick = {
+                                        apertureFStop = fVal
+                                        scope.launch {
+                                            container.settingsRepository.setAstroPhotoDefaults(sensorPreset, focalLengthMm, fVal)
+                                        }
+                                    },
                                     label = { Text("f/$fVal", fontSize = 11.sp) }
                                 )
                             }
@@ -478,7 +504,7 @@ fun AuroraLabScreen(
                             }
 
                             Text(
-                                text = "${selectedTarget.id} ${if (isLv) selectedTarget.commonNameLv else selectedTarget.commonNameEn} (${selectedTarget.sizeArcmin}') → ${framing.verdict.localizedName(isLv)} (${String.format(Locale.US, "%.1f%%", framing.fillHeightPercent)} FOV height)",
+                                text = "${selectedTarget.id} ${if (isLv) selectedTarget.commonNameLv else selectedTarget.commonNameEn} (${selectedTarget.sizeArcmin}') → ${framing.verdict.localizedName(isLv)} (${stringResource(R.string.photo_fov_height_pct, String.format(Locale.US, "%.1f%%", framing.fillHeightPercent))})",
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary
@@ -490,20 +516,40 @@ fun AuroraLabScreen(
 
             // Calibrated Relative SQM / Bortle Lab Card
             item {
-                val sqmEst = AstroPhotoEngine.estimateFromBortleClass(bortleClass, sqmOffset.toDouble())
+                val activeCameraMpsas = cameraSampleMpsas
+                val sqmEst = if (activeCameraMpsas != null) {
+                    AstroPhotoEngine.estimateFromMpsas(activeCameraMpsas, sqmOffset.toDouble())
+                } else {
+                    // Manual Bortle reference keeps exact selected Bortle class without double-applying camera zero-point offset
+                    AstroPhotoEngine.estimateFromBortleClass(bortleClass, calibrationOffsetMag = 0.0)
+                }
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                 ) {
                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Filled.WbTwilight, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
-                            Spacer(Modifier.width(6.dp))
-                            Text(
-                                text = stringResource(R.string.sqm_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold
-                            )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Filled.WbTwilight, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+                                Spacer(Modifier.width(6.dp))
+                                Text(
+                                    text = stringResource(R.string.sqm_title),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                            if (activeCameraMpsas != null) {
+                                Text(
+                                    text = stringResource(R.string.sqm_camera_applied_badge),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (nightRed) OrbitColors.NightRedPrimary else OrbitColors.AuroraEmerald
+                                )
+                            }
                         }
 
                         Text(
@@ -540,6 +586,7 @@ fun AuroraLabScreen(
                                 FilterChip(
                                     selected = bortleClass == b,
                                     onClick = {
+                                        cameraSampleMpsas = null
                                         bortleClass = b
                                         scope.launch {
                                             container.settingsRepository.setSqmCalibration(sqmOffset.toDouble(), b)
@@ -559,7 +606,16 @@ fun AuroraLabScreen(
                         )
                         Slider(
                             value = sqmOffset,
-                            onValueChange = { sqmOffset = (it * 20f).roundToInt() / 20f },
+                            onValueChange = { nextRaw ->
+                                val nextVal = (nextRaw * 20f).roundToInt() / 20f
+                                val delta = (nextVal - sqmOffset).toDouble()
+                                sqmOffset = nextVal
+                                cameraSampleMpsas?.let { prevSample ->
+                                    val updated = (prevSample + delta).coerceIn(16.0, 22.0)
+                                    cameraSampleMpsas = updated
+                                    bortleClass = AstroPhotoEngine.estimateFromMpsas(updated, nextVal.toDouble()).bortleClass
+                                }
+                            },
                             onValueChangeFinished = {
                                 scope.launch {
                                     container.settingsRepository.setSqmCalibration(sqmOffset.toDouble(), bortleClass)
@@ -596,8 +652,9 @@ fun AuroraLabScreen(
         Camera2SqmSamplerDialog(
             calibrationOffsetMag = sqmOffset.toDouble(),
             onDismiss = { showCameraSampler = false },
-            onApplyEstimate = { sampledBortle, _ ->
+            onApplyEstimate = { sampledBortle, sampledMpsas ->
                 bortleClass = sampledBortle
+                cameraSampleMpsas = sampledMpsas
                 showCameraSampler = false
                 scope.launch {
                     container.settingsRepository.setSqmCalibration(sqmOffset.toDouble(), sampledBortle)

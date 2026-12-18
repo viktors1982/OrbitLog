@@ -272,8 +272,11 @@ object OrbitCardRenderer {
         }
         canvas.drawText(passText, 96f, 1164f, passPaint)
 
+        val mlatStr = OrbitFormatUtils.formatLatSignedHemisphere(aurora.geomagneticLatDeg, isLatvian = false)
+        val ovalSigned = if (aurora.geomagneticLatDeg >= 0.0) aurora.ovalEquatorwardBoundaryMlatDeg else -aurora.ovalEquatorwardBoundaryMlatDeg
+        val ovalStr = OrbitFormatUtils.formatLatSignedHemisphere(ovalSigned, isLatvian = false)
         canvas.drawText(
-            String.format(Locale.US, "Geomagnetic Lat %.1f°N · Auroral Oval Edge %.1f°N", aurora.geomagneticLatDeg, aurora.ovalEquatorwardBoundaryMlatDeg),
+            "Geomagnetic Lat $mlatStr · Auroral Oval Edge $ovalStr",
             96f, 1212f, subPaint
         )
 

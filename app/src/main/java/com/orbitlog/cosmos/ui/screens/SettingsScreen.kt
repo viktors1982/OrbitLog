@@ -105,6 +105,7 @@ fun SettingsScreen(
     var siteText by remember(settings.observerLabel) { mutableStateOf(settings.observerLabel) }
 
     val gpsFailedMsg = stringResource(R.string.settings_location_gps_failed)
+    val locationInvalidMsg = stringResource(R.string.settings_location_invalid)
     val demoLoadedMsg = stringResource(R.string.settings_demo_loaded)
     val demoClearedMsg = stringResource(R.string.settings_demo_cleared)
     val loghubMissingMsg = stringResource(R.string.settings_loghub_missing)
@@ -138,13 +139,17 @@ fun SettingsScreen(
     }
 
     fun shareFile(file: File, mimeType: String) {
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-        val intent = Intent(Intent.ACTION_SEND).apply {
-            type = mimeType
-            putExtra(Intent.EXTRA_STREAM, uri)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        runCatching {
+            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = mimeType
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startActivity(Intent.createChooser(intent, file.name))
+        }.onFailure { err ->
+            onShowMessage(err.message ?: "Share unavailable")
         }
-        context.startActivity(Intent.createChooser(intent, file.name))
     }
 
     LazyColumn(
@@ -303,14 +308,17 @@ fun SettingsScreen(
                             modifier = Modifier.weight(1f)
                         )
                         Button(onClick = {
-                            val lat = latText.trim().toDoubleOrNull()
-                            val lon = lonText.trim().toDoubleOrNull()
-                            if (lat != null && lon != null && lat in -90.0..90.0 && lon in -180.0..180.0) {
+                            val lat = latText.trim().replace(',', '.').toDoubleOrNull()
+                            val lon = lonText.trim().replace(',', '.').toDoubleOrNull()
+                            if (lat != null && lon != null && lat.isFinite() && lon.isFinite() && lat in -90.0..90.0 && lon in -180.0..180.0) {
                                 scope.launch {
-                                    container.settingsRepository.setObserverLocation(lat, lon, siteText)
+                                    val cleanSite = siteText.trim().ifEmpty { settings.observerLabel }
+                                    container.settingsRepository.setObserverLocation(lat, lon, cleanSite)
                                     OrbitLogGlanceWidget.refreshAll(context)
-                                    onShowMessage(context.getString(R.string.settings_location_updated, siteText))
+                                    onShowMessage(context.getString(R.string.settings_location_updated, cleanSite))
                                 }
+                            } else {
+                                onShowMessage(locationInvalidMsg)
                             }
                         }) {
                             Text(stringResource(R.string.action_save), fontSize = 12.sp)

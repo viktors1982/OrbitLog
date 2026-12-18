@@ -3,6 +3,7 @@ package com.orbitlog.cosmos.domain
 import com.orbitlog.cosmos.data.model.AuroraVisibilityTier
 import com.orbitlog.cosmos.data.model.NoaaGScale
 import com.orbitlog.cosmos.data.model.ObserverLocation
+import com.orbitlog.cosmos.util.OrbitFormatUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -71,5 +72,48 @@ class AuroraEngineTest {
 
         assertNull(AuroraEngine.parseNoaaSwpcKpJson("[]"))
         assertNull(AuroraEngine.parseNoaaSwpcKpJson("not json"))
+
+        // Modern NOAA SWPC array-of-objects JSON format (numeric Kp & single-entry array)
+        val modernJson = """
+            [
+              {"time_tag":"2026-12-18T18:00:00","Kp":4.67,"a_running":39,"station_count":8},
+              {"time_tag":"2026-12-18T21:00:00","Kp":6.33,"a_running":94,"station_count":8}
+            ]
+        """.trimIndent()
+        val modernReading = AuroraEngine.parseNoaaSwpcKpJson(modernJson)
+        assertNotNull(modernReading)
+        assertEquals(6.33, modernReading!!.kpIndex, 0.001)
+        assertEquals("2026-12-18T21:00:00", modernReading.timeTagUtc)
+
+        val singleObjJson = """[{"time_tag":"2026-12-18T21:00:00","kp_index":"5.00"}]"""
+        val singleReading = AuroraEngine.parseNoaaSwpcKpJson(singleObjJson)
+        assertNotNull(singleReading)
+        assertEquals(5.0, singleReading!!.kpIndex, 0.001)
+
+        // Out-of-bounds Kp must be rejected
+        assertNull(AuroraEngine.parseNoaaSwpcKpJson("""[{"time_tag":"2026-12-18T21:00:00","Kp":12.0}]"""))
+    }
+
+    @Test
+    fun southernHemisphereAuroraAustralisEvaluatesAndFormatsSignedHemisphere() {
+        // Hobart, Tasmania (-42.88°S, 147.33°E) has southern dipole geomagnetic latitude ~ -49.7°S
+        val hobartQuiet = AuroraEngine.evaluate(kpIndex = 2.0, geoLatDeg = -42.8821, geoLonDeg = 147.3272, sunAltitudeDeg = -18.0)
+        assertTrue("Hobart geomagnetic latitude must be negative, got ${hobartQuiet.geomagneticLatDeg}", hobartQuiet.geomagneticLatDeg in -51.0..-48.5)
+        assertEquals(AuroraVisibilityTier.QUIET, hobartQuiet.visibilityTier)
+
+        val hobartG4 = AuroraEngine.evaluate(kpIndex = 8.0, geoLatDeg = -42.8821, geoLonDeg = 147.3272, sunAltitudeDeg = -18.0)
+        assertEquals(AuroraVisibilityTier.HORIZON_GLOW, hobartG4.visibilityTier)
+
+        val hobartG5 = AuroraEngine.evaluate(kpIndex = 9.0, geoLatDeg = -42.8821, geoLonDeg = 147.3272, sunAltitudeDeg = -18.0)
+        assertEquals(AuroraVisibilityTier.ACTIVE_ARCS, hobartG5.visibilityTier)
+
+        // Invercargill, NZ (-46.41°S, 168.35°E, mlat ~ -50.3°S) reaches Horizon Glow at Kp 7.0 (G3)
+        val invercargillG3 = AuroraEngine.evaluate(kpIndex = 7.0, geoLatDeg = -46.4132, geoLonDeg = 168.3538, sunAltitudeDeg = -18.0)
+        assertEquals(AuroraVisibilityTier.HORIZON_GLOW, invercargillG3.visibilityTier)
+
+        assertTrue(OrbitFormatUtils.formatLatSignedHemisphere(hobartQuiet.geomagneticLatDeg, isLatvian = false).endsWith("°S"))
+        assertTrue(OrbitFormatUtils.formatLatSignedHemisphere(hobartQuiet.geomagneticLatDeg, isLatvian = true).endsWith("°D"))
+        assertTrue(OrbitFormatUtils.formatLatSignedHemisphere(54.75, isLatvian = false).endsWith("°N"))
+        assertTrue(OrbitFormatUtils.formatLatSignedHemisphere(54.75, isLatvian = true).endsWith("°Z"))
     }
 }

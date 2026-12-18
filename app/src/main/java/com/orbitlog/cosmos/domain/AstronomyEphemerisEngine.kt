@@ -194,12 +194,17 @@ object AstronomyEphemerisEngine {
 
     /**
      * Computes Sun equatorial & horizontal coordinates and current darkness phase (Meeus Ch. 25).
+     * Darkness phase is classified using geometric (unrefracted) altitude because standard
+     * sunset (-0.833°) and twilight (-6°, -12°, -18°) thresholds already account for refraction
+     * and solar semidiameter — ensuring exact agreement with [computeTwilightSummary].
      */
     fun computeSun(epochMillis: Long, latitudeDeg: Double, longitudeDeg: Double): SunEphemeris {
         val jd = epochMillisToJulianDate(epochMillis)
         val (eq, appLon) = computeSunEquatorialAndLon(jd)
-        val hor = equatorialToHorizontal(eq.raDeg, eq.decDeg, latitudeDeg, longitudeDeg, jd, applyRefraction = true)
-        val phase = classifySkyDarkness(hor.altitudeDeg)
+        val geometricHor = equatorialToHorizontal(eq.raDeg, eq.decDeg, latitudeDeg, longitudeDeg, jd, applyRefraction = false)
+        val apparentAlt = (geometricHor.altitudeDeg + atmosphericRefractionDeg(geometricHor.altitudeDeg)).coerceIn(-90.0, 90.0)
+        val hor = HorizontalCoords(altitudeDeg = apparentAlt, azimuthDeg = geometricHor.azimuthDeg)
+        val phase = classifySkyDarkness(geometricHor.altitudeDeg)
         return SunEphemeris(
             equatorial = eq,
             horizontal = hor,
@@ -534,10 +539,11 @@ object AstronomyEphemerisEngine {
 
         // Solve Kepler's equation E - e*sin(E) = M via Newton-Raphson
         var eccAnom = mRad + e * sin(mRad)
-        repeat(8) {
-            val delta = (eccAnom - e * sin(eccAnom) - mRad) / (1.0 - e * cos(eccAnom))
+        for (iter in 0 until 15) {
+            val denom = (1.0 - e * cos(eccAnom)).coerceAtLeast(1e-6)
+            val delta = (eccAnom - e * sin(eccAnom) - mRad) / denom
             eccAnom -= delta
-            if (abs(delta) < 1e-9) return@repeat
+            if (abs(delta) < 1e-10) break
         }
 
         val xPrime = a * (cos(eccAnom) - e)
@@ -568,6 +574,7 @@ object AstronomyEphemerisEngine {
         val t = julianCenturiesJ2000(jd)
         val eps = obliquityDeg(jd)
         val earth = heliocentricEclipticXyz(EARTH_ELEMENTS, t)
+        val rEarthAu = sqrt(earth[0] * earth[0] + earth[1] * earth[1] + earth[2] * earth[2]).coerceAtLeast(0.01)
         val (sunEq, _) = computeSunEquatorialAndLon(jd)
         val sunRaRad = sunEq.raDeg * DEG2RAD
         val sunDecRad = sunEq.decDeg * DEG2RAD
@@ -594,8 +601,18 @@ object AstronomyEphemerisEngine {
                 ).coerceIn(-1.0, 1.0)
             val elongationDeg = acos(elongCos) * RAD2DEG
 
-            // Simple visual magnitude estimate: H + 5*log10(r*delta)
-            val approxMag = el.hMag + 5.0 * kotlin.math.log10(rSun * distAu) + 0.5
+            // Phase angle (Sun-Planet-Earth) and Meeus Ch. 41 visual magnitude model
+            val cosPhase = ((rSun * rSun + distAu * distAu - rEarthAu * rEarthAu) / (2.0 * rSun * distAu)).coerceIn(-1.0, 1.0)
+            val phaseDeg = acos(cosPhase) * RAD2DEG
+            val phaseTerm = when (planet) {
+                PlanetId.MERCURY -> 0.0380 * phaseDeg - 0.000273 * phaseDeg * phaseDeg + 2.0e-6 * phaseDeg * phaseDeg * phaseDeg
+                PlanetId.VENUS -> 0.0009 * phaseDeg + 0.000239 * phaseDeg * phaseDeg - 6.5e-7 * phaseDeg * phaseDeg * phaseDeg
+                PlanetId.MARS -> 0.016 * phaseDeg
+                PlanetId.JUPITER -> 0.005 * phaseDeg
+                PlanetId.SATURN -> 0.044 * phaseDeg
+                PlanetId.URANUS, PlanetId.NEPTUNE -> 0.0
+            }
+            val approxMag = el.hMag + 5.0 * kotlin.math.log10(rSun * distAu) + phaseTerm
 
             val visibility = when {
                 hor.altitudeDeg <= 0.0 -> PlanetVisibility.BELOW_HORIZON

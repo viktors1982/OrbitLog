@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Book
@@ -37,8 +38,10 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -64,6 +67,7 @@ import com.orbitlog.cosmos.ui.theme.LocalNightVisionRed
 import com.orbitlog.cosmos.ui.theme.OrbitColors
 import com.orbitlog.cosmos.util.AppLocaleManager
 import com.orbitlog.cosmos.util.OrbitFormatUtils
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -91,7 +95,14 @@ fun LogbookScreen(
 
     var logDialogTarget by remember { mutableStateOf<Triple<String, String, String>?>(null) } // (id, name, type)
 
-    val nowJd = remember { AstronomyEphemerisEngine.epochMillisToJulianDate(System.currentTimeMillis()) }
+    var nowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(60_000L)
+            nowMs = System.currentTimeMillis()
+        }
+    }
+    val nowJd = remember(nowMs / 60_000L) { AstronomyEphemerisEngine.epochMillisToJulianDate(nowMs) }
     val allDsos = container.repository.deepSkyObjects
 
     val enrichedDsos = remember(allDsos, settings.observerLatDeg, settings.observerLonDeg, nowJd) {
@@ -340,7 +351,7 @@ fun LogbookScreen(
                                 }
                             }
                             Text(
-                                text = "${OrbitFormatUtils.formatLocalDateTime(obs.timestampMs)} · ${obs.locationLabel} · B${obs.bortleClass} · Seeing ${obs.seeingRating}/5 · Transp ${obs.transparencyRating}/5",
+                                text = "${OrbitFormatUtils.formatLocalDateTime(obs.timestampMs)} · ${obs.locationLabel} · B${obs.bortleClass} · ${stringResource(R.string.log_seeing_short)} ${obs.seeingRating}/5 · ${stringResource(R.string.log_transp_short)} ${obs.transparencyRating}/5",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontFamily = FontFamily.Monospace,
                                 color = MaterialTheme.colorScheme.primary
@@ -378,7 +389,10 @@ fun LogbookScreen(
             onDismissRequest = { logDialogTarget = null },
             title = { Text("${stringResource(R.string.log_dialog_title)} (${pending.first})") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     OutlinedTextField(
                         value = targetName,
                         onValueChange = { targetName = it },

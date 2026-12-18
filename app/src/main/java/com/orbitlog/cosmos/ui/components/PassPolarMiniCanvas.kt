@@ -41,12 +41,19 @@ fun PassPolarMiniCanvas(
         drawCircle(color = Color.Black, radius = r, center = Offset(cx, cy))
         drawCircle(color = gridCol, radius = r, center = Offset(cx, cy), style = Stroke(1.4f))
         drawCircle(color = gridCol.copy(alpha = 0.6f), radius = r * 0.5f, center = Offset(cx, cy), style = Stroke(1f))
+        // North tick at top rim (matches SkyDomeCanvas sky-view: N top, E left, W right)
+        drawLine(
+            color = if (nightRed) OrbitColors.NightRedPrimary else OrbitColors.StarlightIndigo,
+            start = Offset(cx, cy - r - 3f),
+            end = Offset(cx, cy - r + 4f),
+            strokeWidth = 2f
+        )
 
         fun toPt(h: HorizontalCoords): Offset {
             val dist = ((90.0 - h.altitudeDeg.coerceIn(0.0, 90.0)) / 90.0) * r
             val azRad = h.azimuthDeg * PI / 180.0
             return Offset(
-                x = cx + (dist * sin(azRad)).toFloat(),
+                x = cx - (dist * sin(azRad)).toFloat(),
                 y = cy - (dist * cos(azRad)).toFloat()
             )
         }

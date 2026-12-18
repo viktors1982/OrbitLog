@@ -208,7 +208,6 @@ Mekbuda	Mekbuda	Mekbuda	Gem	106.0292	20.5703	3.79	0.79
 Propus	Propus	Propuss	Gem	93.7208	22.5067	3.31	1.60
 KappaGem	Kappa Geminorum	Dvīņu Kapa	Gem	116.1125	24.3981	3.57	0.93
 XiGem	Alzirr	Alzirs	Gem	101.3208	12.8956	3.35	0.43
-DeltaGem	Delta Geminorum	Dvīņu Delta	Gem	110.0292	21.9822	3.53	0.34
 BetaBoo	Nekkar	Nekars	Boo	225.4875	40.3906	3.49	0.97
 DeltaBoo	Delta Bootis	Vēršu Dzinēja Delta	Boo	228.8750	33.3147	3.46	0.95
 RhoBoo	Rho Bootis	Vēršu Dzinēja Ro	Boo	217.9583	30.3714	3.57	1.30
@@ -345,7 +344,7 @@ AlphaInd	Alpha Indi	Indiāņa Alfa	Ind	309.3917	-47.2914	3.11	1.00
 CorCaroli	Cor Caroli	Kārļa Sirds	CVn	194.0083	38.3183	2.89	-0.12
 BetaCVn	Chara	Hara	CVn	188.4375	41.3575	4.24	0.59
 AlphaLyn	Alpha Lyncis	Lūša Alfa	Lyn	140.2625	34.3925	3.14	1.55
-BetaSge	Sham	Bultas Alfa	Sge	295.0250	18.0139	4.39	0.78
+AlphaSge	Sham	Bultas Alfa	Sge	295.0250	18.0139	4.39	0.78
 GammaSge	Gamma Sagittae	Bultas Gamma	Sge	299.6875	19.4922	3.51	1.57
 AlphaVul	Anser	Lapsiņas Alfa	Vul	292.1750	24.6650	4.44	1.50
 AlphaLac	Alpha Lacertae	Ķirzakas Alfa	Lac	337.8208	50.2825	3.76	0.01

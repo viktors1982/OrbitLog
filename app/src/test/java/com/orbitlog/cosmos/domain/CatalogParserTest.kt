@@ -40,6 +40,20 @@ class CatalogParserTest {
         assertNotNull(polaris)
         assertTrue(polaris!!.decDeg > 89.0)
         assertEquals("Polārzvaigzne", polaris.nameLv)
+
+        // Ensure no duplicate IDs and no accidental duplicate stars (Alpha Cen A/B is the only visual pair within 0.05°)
+        assertEquals("Star IDs must be unique", stars.size, stars.map { it.id }.toSet().size)
+        val sham = stars.firstOrNull { it.id == "AlphaSge" }
+        assertNotNull("Sham must use AlphaSge ID", sham)
+        for (i in stars.indices) {
+            for (j in i + 1 until stars.size) {
+                val a = stars[i]
+                val b = stars[j]
+                val sameCoord = kotlin.math.abs(a.raDeg - b.raDeg) < 0.01 && kotlin.math.abs(a.decDeg - b.decDeg) < 0.01
+                val isAlphaCenPair = setOf(a.id, b.id) == setOf("RigilKent", "AlphaCenB")
+                assertFalse("Duplicate star coordinates: ${a.id} vs ${b.id}", sameCoord && !isAlphaCenPair)
+            }
+        }
     }
 
     @Test

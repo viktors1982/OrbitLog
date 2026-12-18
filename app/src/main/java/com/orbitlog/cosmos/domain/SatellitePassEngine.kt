@@ -127,8 +127,8 @@ object SatellitePassEngine {
      * Parses and strictly validates a single 2-line (or 3-line with name) NORAD TLE block.
      */
     fun parseSingleTle(name: String, rawLine1: String, rawLine2: String): TleParseResult {
-        val l1 = rawLine1.trimEnd()
-        val l2 = rawLine2.trimEnd()
+        val l1 = rawLine1.trim()
+        val l2 = rawLine2.trim()
         if (l1.length < 69 || l2.length < 69) {
             return TleParseResult.Invalid("TLE lines must be 69 characters long")
         }
@@ -165,7 +165,10 @@ object SatellitePassEngine {
             ?: return TleParseResult.Invalid("Invalid inclination")
         val raan = l2.substring(17, 25).trim().toDoubleOrNull()
             ?: return TleParseResult.Invalid("Invalid RAAN")
-        val eccStr = l2.substring(26, 33).trim()
+        val eccStr = l2.substring(26, 33).replace(' ', '0')
+        if (!eccStr.all { it in '0'..'9' }) {
+            return TleParseResult.Invalid("Invalid eccentricity")
+        }
         val ecc = ("0.$eccStr").toDoubleOrNull()
             ?: return TleParseResult.Invalid("Invalid eccentricity")
         val argP = l2.substring(34, 42).trim().toDoubleOrNull()
@@ -177,10 +180,16 @@ object SatellitePassEngine {
         val rev = l2.substring(63, 68).trim().toIntOrNull() ?: 0
 
         if (!incl.isFinite() || incl < 0.0 || incl > 180.0 ||
-            !ecc.isFinite() || ecc < 0.0 || ecc >= 1.0 ||
-            !mm.isFinite() || mm <= 0.1 || mm > 20.0
+            !ecc.isFinite() || ecc < 0.0 || ecc >= 0.99 ||
+            !mm.isFinite() || mm <= 0.05 || mm > 20.0
         ) {
             return TleParseResult.Invalid("Orbital parameters out of physical bounds")
+        }
+        val nRadSecCheck = mm * TWO_PI / 86400.0
+        val aKmCheck = (MU_EARTH_KM3_S2 / (nRadSecCheck * nRadSecCheck)).pow(1.0 / 3.0)
+        val perigeeKm = aKmCheck * (1.0 - ecc)
+        if (!perigeeKm.isFinite() || perigeeKm < 6420.0) {
+            return TleParseResult.Invalid("Orbital perigee intersects Earth surface")
         }
 
         val jan1UtcMs = ZonedDateTime.of(fullYear, 1, 1, 0, 0, 0, 0, ZoneOffset.UTC)
@@ -215,7 +224,7 @@ object SatellitePassEngine {
      */
     fun parseTleCatalog(rawText: String): List<ParsedTle> {
         val lines = rawText.lineSequence()
-            .map { it.trimEnd() }
+            .map { it.trim() }
             .filter { it.isNotBlank() }
             .toList()
         val result = mutableListOf<ParsedTle>()
@@ -252,12 +261,12 @@ object SatellitePassEngine {
 
         // Mean motion in rad/s with first-derivative drag drift
         val n0RevDay = tle.meanMotionRevPerDay
-        val nRevDay = (n0RevDay + 2.0 * tle.meanMotionDotRevPerDay2 * dtDays).coerceAtLeast(0.5)
+        val nRevDay = (n0RevDay + 2.0 * tle.meanMotionDotRevPerDay2 * dtDays).coerceIn(0.05, 20.0)
         val nRadSec = nRevDay * TWO_PI / 86400.0
 
         val aKm = (MU_EARTH_KM3_S2 / (nRadSec * nRadSec)).pow(1.0 / 3.0)
         val e = tle.eccentricity.coerceIn(0.0, 0.95)
-        val pKm = aKm * (1.0 - e * e)
+        val pKm = (aKm * (1.0 - e * e)).coerceAtLeast(R_EARTH_EQ_KM)
         val iRad = tle.inclinationDeg * DEG2RAD
         val cosI = cos(iRad)
         val sinI = sin(iRad)
@@ -279,12 +288,13 @@ object SatellitePassEngine {
         var mRad = (meanAnomRev % 1.0) * TWO_PI
         if (mRad < 0.0) mRad += TWO_PI
 
-        // Solve Kepler's equation E - e*sin(E) = M
-        var eccAnom = mRad + e * sin(mRad)
-        repeat(8) {
-            val delta = (eccAnom - e * sin(eccAnom) - mRad) / (1.0 - e * cos(eccAnom))
+        // Solve Kepler's equation E - e*sin(E) = M (robust up to high-eccentricity Molniya/HEO)
+        var eccAnom = if (e > 0.8) PI else mRad + e * sin(mRad)
+        for (iter in 0 until 25) {
+            val denom = (1.0 - e * cos(eccAnom)).coerceAtLeast(1e-6)
+            val delta = (eccAnom - e * sin(eccAnom) - mRad) / denom
             eccAnom -= delta
-            if (abs(delta) < 1e-9) return@repeat
+            if (abs(delta) < 1e-10) break
         }
 
         val cosE = cos(eccAnom)
@@ -313,10 +323,13 @@ object SatellitePassEngine {
         val yEcef = -xEci * sinG + yEci * cosG
         val zEcef = zEci
 
-        // Sub-satellite point
+        // Sub-satellite point & WGS-84 ellipsoid-corrected altitude
         val subLonDeg = atan2(yEcef, xEcef) * RAD2DEG
-        val subLatDeg = atan2(zEcef, sqrt(xEcef * xEcef + yEcef * yEcef)) * RAD2DEG
-        val altKm = (rKm - R_EARTH_EQ_KM).coerceAtLeast(0.0)
+        val subLatRad = atan2(zEcef, sqrt(xEcef * xEcef + yEcef * yEcef))
+        val subLatDeg = subLatRad * RAD2DEG
+        val cosSubLat = cos(subLatRad)
+        val localEarthRadiusKm = R_EARTH_EQ_KM * sqrt((1.0 - WGS84_E2) / (1.0 - WGS84_E2 * cosSubLat * cosSubLat))
+        val altKm = (rKm - localEarthRadiusKm).coerceAtLeast(0.0)
 
         // Observer WGS-84 ECEF position
         val latRad = observerLatDeg.coerceIn(-89.9999, 89.9999) * DEG2RAD

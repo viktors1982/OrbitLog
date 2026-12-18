@@ -61,6 +61,7 @@ import com.orbitlog.cosmos.ui.theme.LocalNightVisionRed
 import com.orbitlog.cosmos.ui.theme.OrbitColors
 import com.orbitlog.cosmos.util.AppLocaleManager
 import com.orbitlog.cosmos.util.OrbitFormatUtils
+import com.orbitlog.cosmos.widget.OrbitLogGlanceWidget
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -93,7 +94,7 @@ fun SatellitesScreen(
     var isRefreshing by remember { mutableStateOf(false) }
     var showPasteDialog by remember { mutableStateOf(false) }
 
-    val nowMs = remember { System.currentTimeMillis() }
+    val nowMs = remember(selectedTle, passes) { System.currentTimeMillis() }
 
     LaunchedEffect(selectedTle, settings.observerLatDeg, settings.observerLonDeg) {
         val tle = selectedTle ?: return@LaunchedEffect
@@ -205,6 +206,7 @@ fun SatellitesScreen(
                                     val res = container.repository.refreshTlesFromCelesTrak()
                                     isRefreshing = false
                                     res.onSuccess { count ->
+                                        runCatching { OrbitLogGlanceWidget.refreshAll(context) }
                                         onShowMessage(context.getString(R.string.passes_celestrak_updated, count))
                                     }.onFailure { err ->
                                         onShowMessage(context.getString(R.string.passes_network_failed, err.message ?: "error"))
@@ -371,6 +373,7 @@ fun SatellitesScreen(
                             is TleParseResult.Valid -> {
                                 selectedNoradId = res.tle.noradId
                                 showPasteDialog = false
+                                runCatching { OrbitLogGlanceWidget.refreshAll(context) }
                                 onShowMessage(context.getString(R.string.passes_tle_imported, res.tle.name))
                             }
                             is TleParseResult.Invalid -> {

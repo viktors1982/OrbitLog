@@ -51,10 +51,19 @@ object OrbitFormatUtils {
     fun formatAltitude(altDeg: Double): String =
         String.format(Locale.US, "%+.1f°", altDeg)
 
-    fun formatHoursOffset(offsetHours: Float): String {
+    fun formatLatSignedHemisphere(latDeg: Double, isLatvian: Boolean = false): String {
+        val hemi = if (latDeg >= 0.0) {
+            if (isLatvian) "Z" else "N"
+        } else {
+            if (isLatvian) "D" else "S"
+        }
+        return String.format(Locale.US, "%.1f°%s", abs(latDeg), hemi)
+    }
+
+    fun formatHoursOffset(offsetHours: Float, isLatvian: Boolean = false): String {
         val rounded = (offsetHours * 4f).roundToInt() / 4f
         return when {
-            abs(rounded) < 0.05f -> "Live (0h)"
+            abs(rounded) < 0.05f -> if (isLatvian) "Tiešraide (0h)" else "Live (0h)"
             rounded > 0f -> String.format(Locale.US, "+%.2fh", rounded)
             else -> String.format(Locale.US, "%.2fh", rounded)
         }

@@ -32,12 +32,14 @@ object OptInNetworkClient {
 
     private val ALLOWED_HOSTS = setOf(
         "celestrak.org",
+        "www.celestrak.org",
         "services.swpc.noaa.gov"
     )
 
     private const val CONNECT_TIMEOUT_MS = 10_000
     private const val READ_TIMEOUT_MS = 10_000
     private const val MAX_RESPONSE_BYTES = 512 * 1024
+    private const val MAX_REDIRECTS = 3
 
     // Curated bright satellites to retain from visual/stations groups
     private val PRIORITY_NORAD_IDS = setOf(
@@ -92,37 +94,57 @@ object OptInNetworkClient {
         }.getOrDefault(false)
     }
 
+    fun resolveAllowedRedirect(baseUrl: String, locationHeader: String?): String? {
+        val loc = locationHeader?.trim().orEmpty()
+        if (loc.isEmpty()) return null
+        return runCatching {
+            val resolved = URL(URL(baseUrl), loc).toString()
+            if (isHostAllowed(resolved)) resolved else null
+        }.getOrNull()
+    }
+
     private fun httpGetAllowed(urlString: String): String {
-        require(isHostAllowed(urlString)) { "Blocked non-allowlisted endpoint: $urlString" }
-        val url = URL(urlString)
-        val conn = (url.openConnection() as HttpURLConnection).apply {
-            requestMethod = "GET"
-            connectTimeout = CONNECT_TIMEOUT_MS
-            readTimeout = READ_TIMEOUT_MS
-            instanceFollowRedirects = false
-            setRequestProperty("User-Agent", "OrbitLog/1.0.0 (Offline-First Astronomy)")
-            setRequestProperty("Accept", "text/plain, application/json")
-        }
-        try {
-            val code = conn.responseCode
-            if (code !in 200..299) {
-                error("HTTP $code from ${url.host}")
+        var currentUrl = urlString
+        for (hop in 0..MAX_REDIRECTS) {
+            require(isHostAllowed(currentUrl)) { "Blocked non-allowlisted endpoint: $currentUrl" }
+            val url = URL(currentUrl)
+            val conn = (url.openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = CONNECT_TIMEOUT_MS
+                readTimeout = READ_TIMEOUT_MS
+                instanceFollowRedirects = false
+                setRequestProperty("User-Agent", "OrbitLog/1.0.0 (Offline-First Astronomy)")
+                setRequestProperty("Accept", "text/plain, application/json")
             }
-            BufferedInputStream(conn.inputStream).use { input ->
-                val out = ByteArrayOutputStream()
-                val buf = ByteArray(4096)
-                var total = 0
-                while (true) {
-                    val read = input.read(buf)
-                    if (read <= 0) break
-                    total += read
-                    if (total > MAX_RESPONSE_BYTES) error("Response exceeded safety cap")
-                    out.write(buf, 0, read)
+            try {
+                val code = conn.responseCode
+                if (code in setOf(301, 302, 303, 307, 308)) {
+                    val nextUrl = resolveAllowedRedirect(currentUrl, conn.getHeaderField("Location"))
+                        ?: error("Blocked redirect from ${url.host}")
+                    if (hop == MAX_REDIRECTS) error("Too many redirects from ${url.host}")
+                    currentUrl = nextUrl
+                    continue
                 }
-                return out.toString(Charsets.UTF_8.name())
+                if (code !in 200..299) {
+                    error("HTTP $code from ${url.host}")
+                }
+                BufferedInputStream(conn.inputStream).use { input ->
+                    val out = ByteArrayOutputStream()
+                    val buf = ByteArray(4096)
+                    var total = 0
+                    while (true) {
+                        val read = input.read(buf)
+                        if (read <= 0) break
+                        total += read
+                        if (total > MAX_RESPONSE_BYTES) error("Response exceeded safety cap")
+                        out.write(buf, 0, read)
+                    }
+                    return out.toString(Charsets.UTF_8.name())
+                }
+            } finally {
+                conn.disconnect()
             }
-        } finally {
-            conn.disconnect()
         }
+        error("Redirect limit exceeded")
     }
 }

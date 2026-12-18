@@ -113,7 +113,7 @@ class OrbitRepository(
     }
 
     suspend fun importManualTle(rawText: String): TleParseResult = withContext(Dispatchers.IO) {
-        val lines = rawText.lineSequence().map { it.trimEnd() }.filter { it.isNotBlank() }.toList()
+        val lines = rawText.lineSequence().map { it.trim() }.filter { it.isNotBlank() }.toList()
         val parsed = when {
             lines.size >= 3 && lines[1].startsWith("1 ") && lines[2].startsWith("2 ") ->
                 SatellitePassEngine.parseSingleTle(lines[0], lines[1], lines[2])
